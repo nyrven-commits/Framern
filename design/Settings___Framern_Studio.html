@@ -1,0 +1,677 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Settings — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+    }
+    .checkerboard-bg {
+      background-image:
+        linear-gradient(45deg, #27272A 25%, transparent 25%),
+        linear-gradient(-45deg, #27272A 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272A 75%),
+        linear-gradient(-45deg, transparent 75%, #27272A 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+      background-color: #18181B;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full flex bg-canvas">
+
+    <!-- Fixed Slim Left Sidebar (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-screen bg-sidebar border-r border-border-hairline flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header: Nyrven Logo + FRAMERN BY NYRVEN -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs pt-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-8 h-8 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest mt-1 leading-none" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#tutorial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_lesson</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutorial</span>
+          </a>
+          <a href="#new-project" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Project</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+        </nav>
+
+        <!-- Hairline Divider -->
+        <div class="border-t border-border-hairline" role="separator"></div>
+
+        <!-- Secondary Navigation -->
+        <nav aria-label="Secondary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#settings" aria-current="page" class="accent-pill flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent transition-transform duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#faq" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
+          </a>
+          <a href="#report-bug" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report Bug</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Compact User Profile Card -->
+      <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">NS</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nyrven Studio</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Pro License</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Minimal Bar (56px) -->
+      <header class="h-[56px] shrink-0 bg-sidebar border-b border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Search Input -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-[380px] h-9 rounded bg-surface-elevated border border-border-hairline focus-within:border-border-strong">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-subtle ml-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" aria-label="Search projects, templates, tutorials" placeholder="Search projects, templates, tutorials..." class="w-full bg-transparent border-0 px-gutter-sm py-1 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="mr-2 px-1.5 py-0.5 rounded bg-surface-card border border-border-hairline font-mono text-mono-sm text-on-surface-subtle hover:text-on-surface">
+            <span data-design-text-token="mono-sm">Ctrl+K</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: NyrCircle Cloud Sync + Bell + Windows Window Chrome -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-border-hairline">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cloud Synced</span>
+          </div>
+
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+            <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- Neutral Windows Frameless Window Controls -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-border-hairline" aria-label="Window controls">
+            <button type="button" aria-label="Minimize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Maximize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+            </button>
+            <button type="button" aria-label="Close window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace Content -->
+      <main class="flex-1 px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-lg overflow-y-auto">
+        <div class="flex flex-col gap-gutter-lg">
+
+          <!-- Page Header -->
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Settings</h1>
+            <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Workspace / Settings</p>
+          </div>
+
+          <!-- 2-Pane Settings Layout -->
+          <div class="flex items-start gap-gutter-xl">
+
+            <!-- Inner Sub-Menu Column (200px) -->
+            <nav aria-label="Settings categories" class="w-[200px] shrink-0 rounded-lg bg-surface-card border border-border-hairline p-gutter-sm flex flex-col gap-1">
+              <button type="button" data-subtab="appearance" aria-current="true" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded bg-surface-elevated text-on-surface font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Appearance</button>
+              <button type="button" data-subtab="editor" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Editor &amp; Performance</button>
+              <button type="button" data-subtab="rendering" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Rendering &amp; GPU</button>
+              <button type="button" data-subtab="storage" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Storage &amp; Cache</button>
+              <button type="button" data-subtab="audio" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Audio Devices</button>
+              <button type="button" data-subtab="shortcuts" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Shortcuts</button>
+              <button type="button" data-subtab="cloud" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Cloud (NyrCircle)</button>
+              <button type="button" data-subtab="about" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">About</button>
+              <button type="button" data-subtab="support" class="settings-subtab w-full text-left px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Support Developer</button>
+            </nav>
+
+            <!-- Right Settings Pane -->
+            <section aria-label="Appearance settings" class="flex-1 min-w-0 rounded-lg bg-surface-card border border-border-hairline p-gutter-xl flex flex-col gap-gutter-xl">
+
+              <!-- 1. Theme Mode Row -->
+              <div class="flex items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-border-hairline">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Theme Mode</h2>
+                  <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Select your interface aesthetic</p>
+                </div>
+
+                <div class="inline-flex items-center p-1 rounded-md bg-canvas border border-border-hairline gap-1" role="radiogroup" aria-label="Theme Mode">
+                  <button type="button" data-theme="bw" aria-checked="true" class="theme-btn accent-pill px-gutter-md py-1.5 rounded bg-accent text-on-accent font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Black &amp; White</button>
+                  <button type="button" data-theme="dark" aria-checked="false" class="theme-btn px-gutter-md py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Pure Dark</button>
+                  <button type="button" data-theme="light" aria-checked="false" class="theme-btn px-gutter-md py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Soft Light</button>
+                </div>
+              </div>
+
+              <!-- 2. Accent Color Row -->
+              <div class="flex items-center justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Accent Color</h2>
+                  <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Default: Pure White</p>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm" role="radiogroup" aria-label="Accent color presets">
+                  <button type="button" data-color="#FFFFFF" aria-label="Pure White" aria-checked="true" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center ring-2 ring-on-surface ring-offset-2 ring-offset-surface-card transition-transform hover:scale-105" style="background-color: #FFFFFF;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-accent" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#D4D4D8" aria-label="Silver" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #D4D4D8;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-accent hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#06B6D4" aria-label="Cyan" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #06B6D4;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-accent hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#3B82F6" aria-label="Electric Blue" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #3B82F6;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-surface hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#8B5CF6" aria-label="Violet" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #8B5CF6;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-surface hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#10B981" aria-label="Emerald" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #10B981;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-accent hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#F59E0B" aria-label="Amber" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #F59E0B;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-accent hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" data-color="#F43F5E" aria-label="Coral" aria-checked="false" class="swatch-btn w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="background-color: #F43F5E;">
+                    <span class="swatch-check material-symbols-outlined text-[15px] text-on-surface hidden" aria-hidden="true">check</span>
+                  </button>
+                  <button type="button" id="custom-plus-btn" aria-label="Custom color" class="w-7 h-7 rounded-full bg-surface-elevated border border-border-strong flex items-center justify-center text-on-surface-muted hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 3. Expanded Custom Colour Picker Card -->
+              <div class="rounded-lg bg-surface-elevated border border-border-hairline p-gutter-lg flex flex-col gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="picker-title-dot" class="w-3.5 h-3.5 rounded-full accent-bg border border-border-strong" aria-hidden="true"></span>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Custom Colour Picker</h3>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-xl">
+                  <!-- Left: 2D Saturation-Brightness Square + Hue + Alpha Sliders -->
+                  <div class="flex flex-col gap-gutter-sm w-[230px] shrink-0">
+                    <div id="sb-square" class="relative w-full h-[126px] rounded-md border border-border-strong overflow-hidden cursor-crosshair" style="background-color: #FF0000; background-image: linear-gradient(to top, #000000, transparent), linear-gradient(to right, #FFFFFF, transparent);">
+                      <span id="sb-handle" class="absolute w-3.5 h-3.5 rounded-full border-2 border-on-surface shadow-sm -translate-x-1/2 -translate-y-1/2 pointer-events-none" style="left: 6%; top: 8%;"></span>
+                    </div>
+
+                    <!-- Hue Slider -->
+                    <div class="relative w-full h-3 rounded-full border border-border-hairline flex items-center" style="background: linear-gradient(to right, #FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000);">
+                      <input id="hue-slider" type="range" min="0" max="360" value="0" aria-label="Hue" class="w-full h-full opacity-0 cursor-pointer">
+                      <span id="hue-thumb" class="absolute w-3.5 h-3.5 rounded-full bg-on-surface border border-canvas pointer-events-none -translate-x-1/2" style="left: 4%;"></span>
+                    </div>
+
+                    <!-- Alpha Slider -->
+                    <div class="relative w-full h-3 rounded-full border border-border-hairline checkerboard-bg flex items-center overflow-hidden">
+                      <div id="alpha-gradient" class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to right, transparent, #FFFFFF);"></div>
+                      <input id="alpha-slider" type="range" min="0" max="100" value="100" aria-label="Opacity" class="relative z-10 w-full h-full opacity-0 cursor-pointer">
+                      <span id="alpha-thumb" class="absolute z-10 w-3.5 h-3.5 rounded-full bg-on-surface border border-canvas pointer-events-none -translate-x-1/2" style="left: 98%;"></span>
+                    </div>
+                  </div>
+
+                  <!-- Middle: Live Swatch + Editable HEX + RGBA Readout + Reset Button -->
+                  <div class="flex flex-col gap-gutter-md flex-1 min-w-[200px]">
+                    <div class="flex items-start gap-gutter-md">
+                      <div id="live-swatch-box" class="w-12 h-12 rounded-md border border-border-strong shrink-0 accent-bg"></div>
+                      <div class="flex flex-col gap-1.5 flex-1">
+                        <input id="hex-input" type="text" value="#FFFFFF" aria-label="Hex color code" class="w-full h-8 px-gutter-sm rounded bg-canvas border border-border-hairline focus:border-border-strong font-mono text-mono-md text-on-surface uppercase focus:ring-0 focus:outline-none">
+                        <p id="rgba-readout" class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">R: 255  G: 255  B: 255  A: 100%</p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <button id="reset-white-btn" type="button" class="h-8 px-gutter-md rounded bg-surface-card border border-border-strong text-on-surface hover:bg-surface-hover font-label text-label-sm transition-colors duration-shell-spring" data-design-text-token="label-sm">Reset to Default White</button>
+                    </div>
+                  </div>
+
+                  <!-- Right: UI Accent Preview Mini Card -->
+                  <div class="w-[240px] shrink-0 rounded-lg bg-surface-card border border-border-hairline p-gutter-md flex flex-col gap-gutter-md">
+                    <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">UI Accent Preview</span>
+
+                    <div class="flex items-center justify-between gap-gutter-md">
+                      <button type="button" class="accent-pill h-8 px-gutter-md rounded font-label text-label-sm transition-opacity hover:opacity-90" data-design-text-token="label-sm">Active Button</button>
+
+                      <button type="button" role="switch" aria-checked="true" aria-label="Preview accent toggle" class="w-10 h-5 rounded-full accent-bg p-0.5 flex items-center justify-end transition-colors">
+                        <span class="w-4 h-4 rounded-full bg-canvas"></span>
+                      </button>
+                    </div>
+
+                    <!-- Preview Slider -->
+                    <div class="relative w-full h-1.5 rounded-full bg-surface-elevated flex items-center">
+                      <div class="w-1/2 h-full rounded-full accent-bg"></div>
+                      <span class="w-3 h-3 rounded-full accent-bg border border-canvas -ml-1.5"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Motion & UI Effects Card -->
+              <div class="pt-gutter-lg border-t border-border-hairline flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Motion &amp; UI Effects</h2>
+                  <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Optimize workspace interface responsiveness</p>
+                </div>
+
+                <!-- Toggle Row 1 -->
+                <div class="flex items-center justify-between gap-gutter-lg pt-gutter-sm border-t border-border-hairline/60">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Smooth Framer Motion UI (Outside Editor)</span>
+                    <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Enables spring &amp; bezier transitions for panels, modals, and rail menus.</span>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Smooth Framer Motion UI (Outside Editor)" class="pref-toggle w-11 h-6 rounded-full accent-bg p-0.5 flex items-center justify-end shrink-0 transition-colors">
+                    <span class="w-5 h-5 rounded-full bg-canvas"></span>
+                  </button>
+                </div>
+
+                <!-- Toggle Row 2 -->
+                <div class="flex items-center justify-between gap-gutter-lg pt-gutter-sm border-t border-border-hairline/60">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Default Performance Mode in Editor</span>
+                    <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Disables backdrop-filter blur, ambient effects, and heavy UI animations inside the editor workspace to prioritize 60+ FPS rendering performance.</span>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Default Performance Mode in Editor" class="pref-toggle w-11 h-6 rounded-full accent-bg p-0.5 flex items-center justify-end shrink-0 transition-colors">
+                    <span class="w-5 h-5 rounded-full bg-canvas"></span>
+                  </button>
+                </div>
+              </div>
+
+            </section>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Auto-Save Note -->
+        <footer class="pt-gutter-sm flex justify-end">
+          <p class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">All settings auto-saved to local configuration</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const swatchBtns = document.querySelectorAll('.swatch-btn');
+      const hexInput = document.getElementById('hex-input');
+      const rgbaReadout = document.getElementById('rgba-readout');
+      const resetBtn = document.getElementById('reset-white-btn');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const subtabs = document.querySelectorAll('.settings-subtab');
+      const prefToggles = document.querySelectorAll('.pref-toggle');
+      const hueSlider = document.getElementById('hue-slider');
+      const hueThumb = document.getElementById('hue-thumb');
+      const alphaSlider = document.getElementById('alpha-slider');
+      const alphaThumb = document.getElementById('alpha-thumb');
+      const alphaGradient = document.getElementById('alpha-gradient');
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return null;
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function applyAccent(hex, alphaPct = 100) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return;
+        const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
+        root.style.setProperty('--accent', hex);
+        root.style.setProperty('--on-accent', luminance > 0.55 ? '#050505' : '#FFFFFF');
+        hexInput.value = hex.toUpperCase();
+        rgbaReadout.textContent = `R: ${rgb.r}  G: ${rgb.g}  B: ${rgb.b}  A: ${alphaPct}%`;
+        alphaGradient.style.background = `linear-gradient(to right, transparent, ${hex})`;
+
+        swatchBtns.forEach((btn) => {
+          const isMatch = btn.dataset.color.toUpperCase() === hex.toUpperCase();
+          btn.setAttribute('aria-checked', String(isMatch));
+          btn.classList.toggle('ring-2', isMatch);
+          btn.classList.toggle('ring-on-surface', isMatch);
+          btn.classList.toggle('ring-offset-2', isMatch);
+          btn.classList.toggle('ring-offset-surface-card', isMatch);
+          const check = btn.querySelector('.swatch-check');
+          if (check) check.classList.toggle('hidden', !isMatch);
+        });
+      }
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyAccent(btn.dataset.color, Number(alphaSlider.value));
+        });
+      });
+
+      hexInput.addEventListener('change', () => {
+        let val = hexInput.value.trim();
+        if (!val.startsWith('#')) val = '#' + val;
+        if (hexToRgb(val)) applyAccent(val, Number(alphaSlider.value));
+      });
+
+      resetBtn.addEventListener('click', () => {
+        alphaSlider.value = 100;
+        alphaThumb.style.left = '98%';
+        applyAccent('#FFFFFF', 100);
+      });
+
+      hueSlider.addEventListener('input', () => {
+        const pct = (Number(hueSlider.value) / 360) * 100;
+        hueThumb.style.left = `${Math.max(3, Math.min(97, pct))}%`;
+      });
+
+      alphaSlider.addEventListener('input', () => {
+        const val = Number(alphaSlider.value);
+        alphaThumb.style.left = `${Math.max(3, Math.min(98, val))}%`;
+        applyAccent(hexInput.value, val);
+      });
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          themeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-checked', String(active));
+            b.classList.toggle('accent-pill', active);
+            b.classList.toggle('bg-accent', active);
+            b.classList.toggle('text-on-accent', active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+        });
+      });
+
+      subtabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          subtabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-current', String(active));
+            t.classList.toggle('bg-surface-elevated', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+        });
+      });
+
+      prefToggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          toggle.setAttribute('aria-checked', String(next));
+          toggle.classList.toggle('accent-bg', next);
+          toggle.classList.toggle('bg-surface-elevated', !next);
+          toggle.classList.toggle('justify-end', next);
+          toggle.classList.toggle('justify-start', !next);
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

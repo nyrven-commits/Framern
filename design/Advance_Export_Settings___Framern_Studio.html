@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Advance Export Settings — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full flex flex-col bg-canvas">
+
+    <!-- Top Breadcrumb Header (56px) -->
+    <header class="h-[56px] shrink-0 bg-sidebar border-b border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-7 h-7 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface tracking-tight leading-none" data-design-text-token="label-lg">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest leading-none mt-0.5" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <div class="h-6 w-px bg-border-hairline" aria-hidden="true"></div>
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+          <a href="#export-share" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_back</span>
+            <span>Export &amp; Share</span>
+          </a>
+          <span class="text-on-surface-subtle">/</span>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Advance Export Settings</h1>
+        </nav>
+      </div>
+
+      <!-- Right: Storage Readout + Preset Dropdown + Windows Controls -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-subtle" aria-hidden="true">storage</span>
+          <span>Available: 39.2 GB</span>
+        </div>
+
+        <select aria-label="Export preset" class="h-8 pl-gutter-md pr-8 rounded bg-surface-card border border-border-hairline focus:border-border-strong font-label text-label-sm text-on-surface focus:ring-0 focus:outline-none">
+          <option selected>Custom High Quality</option>
+          <option>YouTube 1080p60</option>
+          <option>Master ProRes / Lossless</option>
+          <option>Social Vertical 60fps</option>
+        </select>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+          <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <!-- Neutral Windows Frameless Window Controls -->
+        <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-border-hairline" aria-label="Window controls">
+          <button type="button" aria-label="Minimize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Maximize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+          </button>
+          <button type="button" aria-label="Close window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Balanced 2-Column Layout -->
+    <main class="flex-1 min-h-0 flex gap-gutter-xl px-page-margin py-gutter-xl overflow-hidden">
+
+      <!-- Left Compact Column (34%) -->
+      <section aria-label="Preview and output summary" class="w-[34%] shrink-0 flex flex-col gap-gutter-lg">
+        <!-- 16:9 Live Preview Thumbnail Card -->
+        <div class="relative aspect-video w-full rounded-lg bg-canvas border border-border-hairline overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHwAMHMWDbRJSTYJlrmmJg0ykdSQC6IiZfs_yfRbl84d4uzr5I7ka-EJfN2hmFwApphTl_7gRCv_wF0dpvX9BkOpUa5tkuor79PoK88TmIYr31-S4YKW3N4Dc0kHp_g-jnhSHZuGgh7Bp2ctx9TCozuwNQ5kMl0fLWNLzcMO6tjbI0l0QSwwOs0e4qwDehbHVSNKM6IVqR7MV0gqb52Gwdv0nMCKl3fenYK-iinBC1YjRDBnPb1zm-chqWXA" alt="1080p export frame preview" class="w-full h-full object-cover" data-stitch-original-src="889f148e5228c30c===../../images/hero_light_streaks.jpg">
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-canvas/85 border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">PREVIEW • 1080p • 00:01:28</span>
+
+          <!-- Thin Scrub Line -->
+          <div class="absolute inset-x-3 bottom-3 flex items-center">
+            <div class="w-full h-1 rounded-full bg-surface-elevated flex items-center">
+              <div class="w-[18%] h-full rounded-full bg-on-surface"></div>
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface -ml-1"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matte Output Summary Card -->
+        <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Output Summary</h2>
+
+          <dl class="flex flex-col gap-2 font-mono text-mono-sm">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Format:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">MP4 (H.264)</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Resolution:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">1920 × 1080</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Frame Rate:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">60 FPS</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Bitrate:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">20 Mbps VBR</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Color:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">10-bit • Rec.709</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Est. File Size:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">42.8 MB</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-on-surface-subtle" data-design-text-token="mono-sm">Est. Render:</dt>
+              <dd class="text-on-surface tabular-nums" data-design-text-token="mono-sm">~18 sec</dd>
+            </div>
+          </dl>
+
+          <div class="pt-gutter-md border-t border-border-hairline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Encoder Backend:</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-elevated border border-border-hairline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+              <span>Hardware Accelerated</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Scrollable Column (66%) -->
+      <section aria-label="Advanced encoder configuration" class="flex-1 min-w-0 flex flex-col gap-gutter-md overflow-y-auto pr-1">
+
+        <!-- 1. Video & Hardware Encoder -->
+        <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Video &amp; Hardware Encoder</h2>
+
+          <div class="grid grid-cols-12 gap-gutter-md">
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-container" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Container</label>
+              <select id="adv-container" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>MP4</option>
+                <option>MOV</option>
+                <option>MKV</option>
+              </select>
+            </div>
+
+            <div class="col-span-3 flex flex-col gap-1.5">
+              <label for="adv-codec" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Codec</label>
+              <select id="adv-codec" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>H.264 / AVC</option>
+                <option>H.265 / HEVC</option>
+                <option>AV1</option>
+              </select>
+            </div>
+
+            <div class="col-span-3 flex flex-col gap-1.5">
+              <label for="adv-hw" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Hardware Encoder</label>
+              <select id="adv-hw" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>Auto (AMD AMF / NVENC / QSV)</option>
+                <option>NVIDIA NVENC</option>
+                <option>AMD AMF</option>
+                <option>Software x264</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-profile" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Profile</label>
+              <select id="adv-profile" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>High 4.2</option>
+                <option>Main 4.1</option>
+                <option>High 5.1</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-fps" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Frame Rate</label>
+              <select id="adv-fps" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-mono text-mono-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>60 fps</option>
+                <option>30 fps</option>
+                <option>120 fps</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Bitrate & Quality -->
+        <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Bitrate &amp; Quality</h2>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-end">
+            <!-- Rate Control Pills -->
+            <div class="col-span-4 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Rate Control</span>
+              <div class="grid grid-cols-3 h-9 p-1 rounded bg-surface-elevated border border-border-hairline gap-1" role="radiogroup" aria-label="Rate Control">
+                <button type="button" aria-checked="false" class="rate-pill rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">CBR</button>
+                <button type="button" aria-checked="true" class="rate-pill accent-pill rounded-xs bg-accent text-on-accent font-label text-label-sm transition-colors" data-design-text-token="label-sm">VBR 2-Pass</button>
+                <button type="button" aria-checked="false" class="rate-pill rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">CRF</button>
+              </div>
+            </div>
+
+            <!-- Target Bitrate Slider -->
+            <div class="col-span-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Target Bitrate: 20 Mbps</span>
+              </div>
+              <div class="flex items-center gap-2 h-9">
+                <div class="relative flex-1 h-1.5 rounded-full bg-surface-elevated flex items-center">
+                  <div class="w-[45%] h-full rounded-full accent-bg"></div>
+                  <span class="w-3 h-3 rounded-full accent-bg -ml-1.5"></span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">20 Mbps</span>
+              </div>
+            </div>
+
+            <!-- Max Bitrate Slider -->
+            <div class="col-span-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Max Bitrate: 28 Mbps</span>
+              </div>
+              <div class="flex items-center gap-2 h-9">
+                <div class="relative flex-1 h-1.5 rounded-full bg-surface-elevated flex items-center">
+                  <div class="w-[65%] h-full rounded-full accent-bg"></div>
+                  <span class="w-3 h-3 rounded-full accent-bg -ml-1.5"></span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">28 Mbps</span>
+              </div>
+            </div>
+
+            <!-- Keyframe Interval -->
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-keyframe" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Keyframe Interval</label>
+              <input id="adv-keyframe" type="text" value="60 frames" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-mono text-mono-sm text-on-surface tabular-nums focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Color & Render Engine -->
+        <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Color &amp; Render Engine</h2>
+
+          <div class="grid grid-cols-12 gap-gutter-lg">
+            <div class="col-span-4 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Bit Depth</span>
+              <div class="grid grid-cols-3 h-9 p-1 rounded bg-surface-elevated border border-border-hairline gap-1" role="radiogroup" aria-label="Bit Depth">
+                <button type="button" aria-checked="false" class="bit-pill rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">8-bit</button>
+                <button type="button" aria-checked="true" class="bit-pill accent-pill rounded-xs bg-accent text-on-accent font-label text-label-sm transition-colors" data-design-text-token="label-sm">10-bit</button>
+                <button type="button" aria-checked="false" class="bit-pill rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">16-bit Linear</button>
+              </div>
+            </div>
+
+            <div class="col-span-4 flex flex-col gap-1.5">
+              <label for="adv-colorspace" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Color Space</label>
+              <select id="adv-colorspace" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>Rec.709</option>
+                <option>sRGB IEC61966-2.1</option>
+                <option>Display P3</option>
+              </select>
+            </div>
+
+            <div class="col-span-4 flex flex-col gap-1.5">
+              <label for="adv-chroma" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Chroma Subsampling</label>
+              <select id="adv-chroma" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-mono text-mono-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>4:2:0</option>
+                <option>4:2:2</option>
+                <option>4:4:4</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg pt-1">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" role="switch" aria-checked="true" aria-label="Motion Blur (16-tap)" class="adv-toggle w-9 h-5 rounded-full accent-bg p-0.5 flex items-center justify-end shrink-0 transition-colors">
+                <span class="w-4 h-4 rounded-full bg-canvas"></span>
+              </button>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Motion Blur (16-tap)</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" role="switch" aria-checked="true" aria-label="Export Full Resolution 100%" class="adv-toggle w-9 h-5 rounded-full accent-bg p-0.5 flex items-center justify-end shrink-0 transition-colors">
+                <span class="w-4 h-4 rounded-full bg-canvas"></span>
+              </button>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Export Full Resolution 100%</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" role="switch" aria-checked="false" aria-label="Alpha Channel" class="adv-toggle w-9 h-5 rounded-full bg-surface-elevated border border-border-strong p-0.5 flex items-center justify-start shrink-0 transition-colors">
+                <span class="w-4 h-4 rounded-full bg-on-surface-muted"></span>
+              </button>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Alpha Channel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Audio Export -->
+        <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Audio Export</h2>
+
+          <div class="grid grid-cols-12 gap-gutter-md items-end">
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-audio-codec" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Codec</label>
+              <select id="adv-audio-codec" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>AAC</option>
+                <option>PCM (WAV)</option>
+                <option>FLAC</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-sample-rate" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Sample Rate</label>
+              <select id="adv-sample-rate" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-mono text-mono-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>48 kHz</option>
+                <option>44.1 kHz</option>
+                <option>96 kHz</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-audio-bitrate" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Bitrate</label>
+              <select id="adv-audio-bitrate" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-mono text-mono-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>320 kbps</option>
+                <option>256 kbps</option>
+                <option>192 kbps</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-1.5">
+              <label for="adv-channels" class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Channels</label>
+              <select id="adv-channels" class="h-9 px-2.5 rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+                <option selected>Stereo</option>
+                <option>Mono</option>
+              </select>
+            </div>
+
+            <div class="col-span-4 flex items-center gap-gutter-sm h-9 pl-gutter-sm">
+              <button type="button" role="switch" aria-checked="true" aria-label="Normalize Loudness" class="adv-toggle w-9 h-5 rounded-full accent-bg p-0.5 flex items-center justify-end shrink-0 transition-colors">
+                <span class="w-4 h-4 rounded-full bg-canvas"></span>
+              </button>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Normalize Loudness</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Footer Bar -->
+    <footer class="h-16 shrink-0 bg-sidebar border-t border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="h-9 px-gutter-lg rounded bg-surface-card border border-border-strong hover:bg-surface-elevated text-on-surface font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Reset Defaults</button>
+        <button type="button" class="h-9 px-gutter-lg rounded bg-surface-card border border-border-strong hover:bg-surface-elevated text-on-surface font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Save as Preset</button>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="accent-pill h-10 px-gutter-xl rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-shell-spring" data-design-text-token="label-lg">Apply &amp; Back to Export</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function wirePills(selector) {
+        const pills = document.querySelectorAll(selector);
+        pills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            pills.forEach((p) => {
+              const active = p === pill;
+              p.setAttribute('aria-checked', String(active));
+              p.classList.toggle('accent-pill', active);
+              p.classList.toggle('bg-accent', active);
+              p.classList.toggle('text-on-accent', active);
+              p.classList.toggle('text-on-surface-muted', !active);
+            });
+          });
+        });
+      }
+
+      wirePills('.rate-pill');
+      wirePills('.bit-pill');
+
+      document.querySelectorAll('.adv-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          const knob = toggle.querySelector('span');
+          toggle.setAttribute('aria-checked', String(next));
+          toggle.classList.toggle('accent-bg', next);
+          toggle.classList.toggle('bg-surface-elevated', !next);
+          toggle.classList.toggle('border', !next);
+          toggle.classList.toggle('border-border-strong', !next);
+          toggle.classList.toggle('justify-end', next);
+          toggle.classList.toggle('justify-start', !next);
+          knob.classList.toggle('bg-canvas', next);
+          knob.classList.toggle('bg-on-surface-muted', !next);
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

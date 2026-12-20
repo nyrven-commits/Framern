@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Editing Page — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+    }
+    .checkerboard-viewport {
+      background-image:
+        linear-gradient(45deg, #0D0D10 25%, transparent 25%),
+        linear-gradient(-45deg, #0D0D10 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0D0D10 75%),
+        linear-gradient(-45deg, transparent 75%, #0D0D10 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #070709;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent overflow-hidden">
+  <div class="min-h-screen w-full flex flex-col bg-canvas">
+
+    <!-- Compact Top Bar (48px) — Strict Matte Performance Mode -->
+    <header class="h-12 shrink-0 bg-sidebar border-b border-border-hairline px-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- Left: Back + Nyrven Logo + FRAMERN + Project Info -->
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" aria-label="Back to projects" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap ease-perf-snap">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-6 h-6 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface tracking-tight leading-none" data-design-text-token="label-lg">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest leading-none mt-0.5" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <div class="h-5 w-px bg-border-hairline" aria-hidden="true"></div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Chromatic Reel</span>
+          <span class="text-on-surface-subtle">•</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">1080p 60 FPS</span>
+          <button type="button" aria-label="Edit project settings" class="w-6 h-6 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit_square</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center: Performance Mode Pill Toggle -->
+      <div class="flex items-center p-0.5 rounded bg-canvas border border-border-hairline gap-0.5" role="radiogroup" aria-label="Render mode">
+        <button type="button" data-mode="perf" aria-checked="true" class="mode-btn accent-pill px-gutter-md py-1 rounded-xs bg-accent text-on-accent font-label text-label-sm transition-colors duration-perf-snap ease-perf-snap" data-design-text-token="label-sm">Perf</button>
+        <button type="button" data-mode="full" aria-checked="false" class="mode-btn px-gutter-md py-1 rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-perf-snap ease-perf-snap" data-design-text-token="label-sm">Full</button>
+      </div>
+
+      <!-- Right: Undo/Redo + Cloud Synced + Settings + Export -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-1">
+          <button type="button" aria-label="Undo" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">undo</span>
+          </button>
+          <button type="button" aria-label="Redo" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">redo</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-card border border-border-hairline">
+          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cloud Synced</span>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+          <span class="material-symbols-outlined text-[17px] theme-icon-sun" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-[17px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button type="button" aria-label="Editor settings" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">settings</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="accent-pill h-7 px-gutter-md rounded bg-accent text-on-accent font-label text-label-sm hover:opacity-90 transition-opacity duration-perf-snap" data-design-text-token="label-sm">Export</button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <div class="flex-1 min-h-0 flex">
+
+      <!-- Narrow Left Tool Rail (56px) -->
+      <aside aria-label="Editor tools" class="w-[56px] shrink-0 bg-sidebar border-r border-border-hairline flex flex-col items-center justify-between py-gutter-sm">
+        <div class="flex flex-col items-center gap-1 w-full px-1.5">
+          <button type="button" aria-label="Select tool (V)" aria-pressed="true" class="tool-btn relative w-10 h-9 rounded bg-surface-elevated border border-border-strong text-on-surface flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">near_me</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-muted">V</span>
+          </button>
+          <button type="button" aria-label="Vector Pen tool (P)" aria-pressed="false" class="tool-btn relative w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-subtle">P</span>
+          </button>
+          <button type="button" aria-label="Freehand Brush tool (B)" aria-pressed="false" class="tool-btn relative w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">brush</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-subtle">B</span>
+          </button>
+          <button type="button" aria-label="Text tool (T)" aria-pressed="false" class="tool-btn relative w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">title</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-subtle">T</span>
+          </button>
+          <button type="button" aria-label="Anchor Pivot tool (Y)" aria-pressed="false" class="tool-btn relative w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-subtle">Y</span>
+          </button>
+          <button type="button" aria-label="Hand pan tool (H)" aria-pressed="false" class="tool-btn relative w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pan_tool</span>
+            <span class="absolute bottom-0.5 right-1 font-mono text-[9px] text-on-surface-subtle">H</span>
+          </button>
+
+          <div class="w-6 h-px bg-border-hairline my-1" aria-hidden="true"></div>
+
+          <button type="button" aria-label="Shape layer" class="tool-btn w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">interests</span>
+          </button>
+          <button type="button" aria-label="3D Camera layer" class="tool-btn w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+          </button>
+          <button type="button" aria-label="Media layer" class="tool-btn w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+          </button>
+          <button type="button" aria-label="Audio layer" class="tool-btn w-10 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated flex items-center justify-center transition-colors duration-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+
+        <button type="button" aria-label="Add Element" class="w-11 py-1.5 rounded bg-surface-card border border-border-hairline hover:border-border-strong text-on-surface-muted hover:text-on-surface flex flex-col items-center justify-center gap-0.5 transition-colors duration-perf-snap">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+          <span class="font-label text-[10px] leading-tight text-center">Add<br>Element</span>
+        </button>
+      </aside>
+
+      <!-- Center Stage + Bottom Docked Timeline -->
+      <div class="flex-1 min-w-0 flex flex-col">
+
+        <!-- Center Stage Preview -->
+        <main class="flex-1 min-h-0 checkerboard-viewport relative flex flex-col items-center justify-center p-gutter-lg">
+
+          <!-- Compact Top Floating Strip (Matte Solid, Zero Backdrop Blur) -->
+          <div class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-gutter-xs z-10">
+            <button type="button" class="h-7 px-2.5 rounded bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums hover:border-border-strong transition-colors duration-perf-snap" data-design-text-token="mono-sm">100%</button>
+            <button type="button" class="h-7 px-2.5 rounded bg-sidebar border border-border-hairline font-label text-label-sm text-on-surface-muted hover:text-on-surface hover:border-border-strong inline-flex items-center gap-1.5 transition-colors duration-perf-snap" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">videocam</span>
+              <span>Active Cam</span>
+            </button>
+            <button type="button" class="h-7 px-2.5 rounded bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface hover:border-border-strong transition-colors duration-perf-snap" data-design-text-token="mono-sm">FX Draft • ON</button>
+            <button type="button" class="h-7 px-2.5 rounded bg-sidebar border border-border-hairline font-label text-label-sm text-on-surface-muted hover:text-on-surface hover:border-border-strong transition-colors duration-perf-snap" data-design-text-token="label-sm">Fit</button>
+          </div>
+
+          <!-- Centered 16:9 Composition Canvas with Pure White Bounding Box -->
+          <div class="relative w-[560px] aspect-video bg-canvas border border-on-surface mt-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt="Chromatic Reel composition preview" class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+
+            <!-- Dashed Center Crosshair Snap Guide -->
+            <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-on-surface/50 pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute inset-y-0 left-1/2 border-l border-dashed border-on-surface/50 pointer-events-none" aria-hidden="true"></div>
+
+            <!-- Top Rotation Handle -->
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-[14px] text-on-surface">refresh</span>
+              <span class="w-px h-2 bg-on-surface"></span>
+            </div>
+
+            <!-- 8 Bounding Box Handles -->
+            <span class="absolute -top-1 -left-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute -top-1 -right-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute top-1/2 -translate-y-1/2 -right-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute -bottom-1 -left-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+            <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-on-surface" aria-hidden="true"></span>
+          </div>
+        </main>
+
+        <!-- Bottom Docked Multi-Layer Timeline -->
+        <section aria-label="Multi-layer timeline" class="h-[250px] shrink-0 bg-sidebar border-t border-border-hairline flex flex-col">
+
+          <!-- Transport Bar -->
+          <div class="h-10 shrink-0 px-gutter-md border-b border-border-hairline flex items-center justify-between gap-gutter-md">
+            <!-- Left: 18-Segment L/R Stereo Audio VU Meter -->
+            <div class="flex flex-col gap-1" aria-label="Stereo audio VU meter">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-[10px] text-on-surface-subtle w-2">L</span>
+                <div class="flex items-center gap-0.5">
+                  <span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span>
+                  <span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-[10px] text-on-surface-subtle w-2">R</span>
+                <div class="flex items-center gap-0.5">
+                  <span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span><span class="w-1 h-2 bg-on-surface"></span>
+                  <span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span><span class="w-1 h-2 bg-border-strong"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center: Transport Controls + Timecode -->
+            <div class="flex items-center gap-gutter-md">
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="Previous frame" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_previous</span>
+                </button>
+                <button type="button" aria-label="Play" class="w-7 h-7 rounded flex items-center justify-center text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </button>
+                <button type="button" aria-label="Pause" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+                </button>
+                <button type="button" aria-label="Next frame" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_next</span>
+                </button>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">00:01:24 <span class="text-on-surface-subtle">/ 00:10:00</span></span>
+            </div>
+
+            <!-- Right: Beat Snap + Trim/Split -->
+            <div class="flex items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Beat Snap</span>
+                <button id="beat-snap-toggle" type="button" role="switch" aria-checked="true" aria-label="Beat Snap" class="w-9 h-4.5 rounded-full accent-bg p-0.5 flex items-center justify-end transition-colors duration-perf-snap">
+                  <span class="w-3.5 h-3.5 rounded-full bg-canvas"></span>
+                </button>
+              </div>
+
+              <div class="h-4 w-px bg-border-hairline" aria-hidden="true"></div>
+
+              <div class="flex items-center gap-1">
+                <button type="button" aria-label="Trim Left" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">first_page</span>
+                </button>
+                <button type="button" aria-label="Split at playhead" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_cut</span>
+                </button>
+                <button type="button" aria-label="Trim Right" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">last_page</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Tracks Grid -->
+          <div class="flex-1 min-h-0 flex relative overflow-hidden">
+            <!-- Left Track Headers (220px) -->
+            <div class="w-[220px] shrink-0 border-r border-border-hairline flex flex-col bg-sidebar">
+              <!-- Ruler Spacer -->
+              <div class="h-6 border-b border-border-hairline"></div>
+              <!-- 5 Tracks -->
+              <div class="h-9 px-gutter-sm border-b border-border-hairline flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-subtle" aria-hidden="true">lock</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">videocam</span>
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Camera 1</span>
+              </div>
+              <div class="h-9 px-gutter-sm border-b border-border-hairline flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-subtle" aria-hidden="true">lock</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">title</span>
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Title Text — Kinetic</span>
+              </div>
+              <div class="h-9 px-gutter-sm border-b border-border-hairline flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-subtle" aria-hidden="true">lock</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">layers</span>
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">RGB Group &amp; Mask</span>
+              </div>
+              <div class="h-9 px-gutter-sm border-b border-border-hairline flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-subtle" aria-hidden="true">lock</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">movie</span>
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Main Video Clip</span>
+              </div>
+              <div class="h-9 px-gutter-sm flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">visibility</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-subtle" aria-hidden="true">lock</span>
+                <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">graphic_eq</span>
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Audio Track — Waveform</span>
+              </div>
+            </div>
+
+            <!-- Right Timeline Lanes -->
+            <div class="flex-1 min-w-0 relative flex flex-col bg-canvas">
+              <!-- Timecode Ruler -->
+              <div class="h-6 border-b border-border-hairline px-gutter-lg flex items-center justify-between font-mono text-[10px] text-on-surface-subtle tabular-nums select-none">
+                <span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span><span>00:50</span><span>00:60</span><span>00:70</span><span>00:80</span><span>00:90</span>
+              </div>
+
+              <!-- Vertical Playhead Line -->
+              <div class="absolute top-2 bottom-0 left-[120px] w-px bg-on-surface z-20 pointer-events-none" aria-hidden="true">
+                <span class="absolute -top-1 -left-1.5 w-3 h-3 bg-on-surface rounded-xs"></span>
+              </div>
+
+              <!-- Lane 1: Camera 1 -->
+              <div class="h-9 border-b border-border-hairline relative flex items-center">
+                <span class="absolute left-[116px] w-2 h-2 bg-on-surface rotate-45 z-10" aria-hidden="true"></span>
+              </div>
+
+              <!-- Lane 2: Title Text -->
+              <div class="h-9 border-b border-border-hairline relative flex items-center">
+                <span class="absolute left-[116px] w-2 h-2 bg-on-surface rotate-45 z-10" aria-hidden="true"></span>
+                <span class="absolute left-[220px] w-2 h-2 bg-on-surface-muted rotate-45 z-10" aria-hidden="true"></span>
+              </div>
+
+              <!-- Lane 3: RGB Group & Mask -->
+              <div class="h-9 border-b border-border-hairline relative flex items-center">
+                <span class="absolute left-[116px] w-2 h-2 bg-on-surface rotate-45 z-10" aria-hidden="true"></span>
+                <span class="absolute left-[220px] w-2 h-2 bg-on-surface-muted rotate-45 z-10" aria-hidden="true"></span>
+              </div>
+
+              <!-- Lane 4: Main Video Clip (Filmstrip) -->
+              <div class="h-9 border-b border-border-hairline relative flex items-center px-1">
+                <div class="w-full h-7 rounded-xs border border-border-strong bg-surface-card overflow-hidden grid grid-cols-10 gap-px">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9hraQEQnSYXgoxPbuAP-nXHDCos3BbNo-2JlsE-Jgg9zhdDVkJVSFO8DKOEwFzCO-f0iKdGPNukOXWjdSpKh6TDAkWE842fY-xnF0d63M1Q4wW8ttTt4HnGJoHglXvV80X0k3IDtuUI0kHLxWgFgG4TFg4-bC8rwR8pqycoSbYJnLHjbSSybw6W-z-yaEuXyuiB1exrFKrl9pX55DBckbjOQOVpcn_DWwQdsHd3MAubPrBtD2siqcX0IDMyA" alt class="w-full h-full object-cover" data-stitch-original-src="6d90367f194b79b8===../../images/thumb_kinetic_opener.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9hraQEQnSYXgoxPbuAP-nXHDCos3BbNo-2JlsE-Jgg9zhdDVkJVSFO8DKOEwFzCO-f0iKdGPNukOXWjdSpKh6TDAkWE842fY-xnF0d63M1Q4wW8ttTt4HnGJoHglXvV80X0k3IDtuUI0kHLxWgFgG4TFg4-bC8rwR8pqycoSbYJnLHjbSSybw6W-z-yaEuXyuiB1exrFKrl9pX55DBckbjOQOVpcn_DWwQdsHd3MAubPrBtD2siqcX0IDMyA" alt class="w-full h-full object-cover" data-stitch-original-src="6d90367f194b79b8===../../images/thumb_kinetic_opener.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                </div>
+              </div>
+
+              <!-- Lane 5: Audio Track Waveform -->
+              <div class="h-9 relative flex items-center px-1">
+                <div class="w-full h-7 rounded-xs border border-border-hairline bg-surface-card overflow-hidden flex items-center">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoZ1gPED7y95NhYnl9B76G3SN-w3ZcN7-t7P835_yUqGB4fSh3tuxD4wvH4s-AgBPrgre1meQk1uGsNTjkrA68o4Zi0oLEomQX0ROGTPi-G4fa_QfdmFI_m85qGc_NkHcVG0UjTL8I26zqR-Jp6pbH9pY6etCK_DufygKDi73d_i0_gklFszS6Z02ejp7VSUrTuNXM_WAZMk-BD1weoAqQe1Rs_PY84oOa13YheL6FV3Jumvco8-AdFA" alt class="w-full h-full object-cover opacity-80" data-stitch-original-src="d7a1a9a86627e94e===../../images/thumb_audio_wave.jpg">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Full-Height Inspector (300px) -->
+      <aside aria-label="Layer Inspector" class="w-[300px] shrink-0 bg-sidebar border-l border-border-hairline flex flex-col justify-between">
+        <div>
+          <!-- Top Inspector Tabs -->
+          <div class="h-10 border-b border-border-hairline px-gutter-sm grid grid-cols-5 items-center" role="tablist" aria-label="Inspector properties">
+            <button type="button" role="tab" aria-selected="false" class="inspector-tab h-full font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Transform</button>
+            <button type="button" role="tab" aria-selected="false" class="inspector-tab h-full font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Color</button>
+            <button type="button" role="tab" aria-selected="false" class="inspector-tab h-full font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Border</button>
+            <button type="button" role="tab" aria-selected="false" class="inspector-tab h-full font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Blend</button>
+            <button type="button" role="tab" aria-selected="true" class="inspector-tab h-full font-label text-label-sm text-on-surface border-b-2 border-on-surface" data-design-text-token="label-sm">Effects</button>
+          </div>
+
+          <!-- Upper Section: Effects Stack -->
+          <div class="p-gutter-md flex flex-col gap-gutter-sm border-b border-border-hairline">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Effects Stack</h2>
+              <button type="button" class="h-7 px-2.5 rounded bg-surface-card border border-border-strong font-label text-label-sm text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap" data-design-text-token="label-sm">+ Add Effect</button>
+            </div>
+
+            <div class="flex flex-col gap-1.5 mt-1">
+              <div class="h-9 px-2.5 rounded bg-surface-card border border-border-hairline flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-[15px] text-on-surface-subtle cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <button type="button" aria-label="Toggle Motion Blur visibility" class="text-on-surface-muted hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Motion Blur</span>
+                </div>
+              </div>
+
+              <div class="h-9 px-2.5 rounded bg-surface-card border border-border-hairline flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-[15px] text-on-surface-subtle cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <button type="button" aria-label="Toggle RGB Split visibility" class="text-on-surface-muted hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">RGB Split (Chromatic)</span>
+                </div>
+              </div>
+
+              <div class="h-9 px-2.5 rounded bg-surface-card border border-border-hairline flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-[15px] text-on-surface-subtle cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <button type="button" aria-label="Toggle Deep Glow visibility" class="text-on-surface-muted hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                  </button>
+                  <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Deep Glow</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="mt-1 h-8 w-full rounded bg-surface-card border border-border-hairline hover:border-border-strong font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-perf-snap" data-design-text-token="label-sm">+ Add Effect</button>
+          </div>
+        </div>
+
+        <!-- Lower Section: Graph Editor -->
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Graph Editor</h2>
+
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-3 p-0.5 rounded bg-canvas border border-border-hairline gap-0.5" role="tablist" aria-label="Curve mode">
+            <button type="button" data-curve="bezier" aria-selected="true" class="curve-tab accent-pill py-1 rounded-xs bg-accent text-on-accent font-label text-label-sm transition-colors duration-perf-snap" data-design-text-token="label-sm">Bezier</button>
+            <button type="button" data-curve="spring" aria-selected="false" class="curve-tab py-1 rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-perf-snap" data-design-text-token="label-sm">Spring</button>
+            <button type="button" data-curve="steps" aria-selected="false" class="curve-tab py-1 rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-perf-snap" data-design-text-token="label-sm">Steps</button>
+          </div>
+
+          <!-- Grid Canvas with Pure White Cubic Bezier Curve -->
+          <div class="w-full h-[180px] rounded bg-canvas border border-border-hairline p-2">
+            <svg viewBox="0 0 240 160" class="w-full h-full" aria-label="Cubic bezier easing curve">
+              <!-- Grid -->
+              <path d="M0 40H240M0 80H240M0 120H240M60 0V160M120 0V160M180 0V160" stroke="#1E1E22" stroke-width="1"></path>
+              <!-- Tangent Lines -->
+              <line x1="12" y1="148" x2="96" y2="132" stroke="#71717A" stroke-width="1.25"></line>
+              <line x1="228" y1="12" x2="144" y2="28" stroke="#71717A" stroke-width="1.25"></line>
+              <!-- Cubic Bezier Curve -->
+              <path d="M12 148 C 96 132, 144 28, 228 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+              <!-- Control Handles -->
+              <circle cx="96" cy="132" r="4" fill="#A1A1AA"></circle>
+              <circle cx="144" cy="28" r="4" fill="#A1A1AA"></circle>
+              <!-- Endpoints -->
+              <circle cx="12" cy="148" r="4" fill="#FFFFFF"></circle>
+              <circle cx="228" cy="12" r="4" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+
+          <!-- 4 Quick Easing Preset Buttons -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" aria-label="Linear easing" class="h-8 rounded bg-surface-card border border-border-hairline hover:border-border-strong flex items-center justify-center transition-colors duration-perf-snap">
+              <svg viewBox="0 0 28 18" class="w-5 h-3.5" aria-hidden="true"><path d="M4 14L24 4" stroke="#A1A1AA" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg>
+            </button>
+            <button type="button" aria-label="Ease In" class="h-8 rounded bg-surface-card border border-border-hairline hover:border-border-strong flex items-center justify-center transition-colors duration-perf-snap">
+              <svg viewBox="0 0 28 18" class="w-5 h-3.5" aria-hidden="true"><path d="M4 14C14 14 20 10 24 4" stroke="#A1A1AA" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg>
+            </button>
+            <button type="button" aria-label="Ease Out" class="h-8 rounded bg-surface-card border border-border-hairline hover:border-border-strong flex items-center justify-center transition-colors duration-perf-snap">
+              <svg viewBox="0 0 28 18" class="w-5 h-3.5" aria-hidden="true"><path d="M4 14C8 8 14 4 24 4" stroke="#A1A1AA" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg>
+            </button>
+            <button type="button" aria-label="Ease In-Out" class="h-8 rounded bg-surface-elevated border border-border-strong flex items-center justify-center transition-colors duration-perf-snap">
+              <svg viewBox="0 0 28 18" class="w-5 h-3.5" aria-hidden="true"><path d="M4 14C12 14 16 4 24 4" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg>
+            </button>
+          </div>
+
+          <!-- Overshoot Toggle -->
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Overshoot</span>
+            <button id="overshoot-toggle" type="button" role="switch" aria-checked="true" aria-label="Overshoot" class="w-10 h-5 rounded-full accent-bg p-0.5 flex items-center justify-end transition-colors duration-perf-snap">
+              <span class="w-4 h-4 rounded-full bg-canvas"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const curveTabs = document.querySelectorAll('.curve-tab');
+      const overshootToggle = document.getElementById('overshoot-toggle');
+      const beatSnapToggle = document.getElementById('beat-snap-toggle');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-checked', String(active));
+            b.classList.toggle('accent-pill', active);
+            b.classList.toggle('bg-accent', active);
+            b.classList.toggle('text-on-accent', active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+        });
+      });
+
+      curveTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          curveTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('accent-pill', active);
+            t.classList.toggle('bg-accent', active);
+            t.classList.toggle('text-on-accent', active);
+            t.classList.toggle('text-on-surface-muted', !active);
+          });
+        });
+      });
+
+      [overshootToggle, beatSnapToggle].forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          toggle.setAttribute('aria-checked', String(next));
+          toggle.classList.toggle('accent-bg', next);
+          toggle.classList.toggle('bg-surface-elevated', !next);
+          toggle.classList.toggle('justify-end', next);
+          toggle.classList.toggle('justify-start', !next);
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

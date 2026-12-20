@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Overlay, Picker &amp; Dialog Kit — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .accent-bg {
+      background-color: var(--accent);
+    }
+    .checkerboard-bg {
+      background-image:
+        linear-gradient(45deg, #27272A 25%, transparent 25%),
+        linear-gradient(-45deg, #27272A 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272A 75%),
+        linear-gradient(-45deg, transparent 75%, #27272A 75%);
+      background-size: 8px 8px;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+      background-color: #18181B;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent p-gutter-xl">
+
+  <div class="max-w-[1392px] mx-auto flex flex-col gap-gutter-xl">
+
+    <!-- Kit Header -->
+    <header class="flex items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-border-hairline">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven logo" class="w-7 h-7 object-contain" data-stitch-original-src="e98c6fff7f302610===../uploads/nyrven-logo-572680.png">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Framern Overlay, Picker &amp; Dialog Kit</h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Custom non-default triggered UI components — matte monochrome surfaces, 1px hairline borders, tabular monospace readouts.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+          <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+          <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+        </button>
+        <button id="open-live-dialog-btn" type="button" class="h-9 px-gutter-md rounded bg-surface-card border border-border-strong hover:bg-surface-elevated font-label text-label-sm text-on-surface transition-colors" data-design-text-token="label-sm">Preview Live Dialog</button>
+        <button id="open-live-modal-btn" type="button" class="accent-pill h-9 px-gutter-md rounded bg-accent text-on-accent font-label text-label-sm hover:opacity-90 transition-opacity" data-design-text-token="label-sm">Preview Live Modal</button>
+      </div>
+    </header>
+
+    <!-- 3x3 Component Grid -->
+    <div class="grid grid-cols-3 gap-gutter-xl items-start">
+
+      <!-- 1. POPUP / POPOVER -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">01 • Popup / Popover</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Click trigger</span>
+        </div>
+
+        <!-- Trigger Element -->
+        <div class="relative flex flex-col items-start gap-gutter-sm">
+          <button id="popover-trigger" type="button" aria-expanded="true" class="inline-flex items-center gap-gutter-sm h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong text-on-surface hover:border-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">tune</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Blend: Screen • 84%</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Custom Popover -->
+          <div id="custom-popover" class="relative w-full rounded-lg bg-surface-card border border-border-strong p-gutter-md flex flex-col gap-gutter-md">
+            <!-- Top Pointer Notch -->
+            <span class="absolute -top-1.5 left-6 w-3 h-3 bg-surface-card border-l border-t border-border-strong rotate-45" aria-hidden="true"></span>
+
+            <div class="flex items-center justify-between">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Layer Compositing</span>
+              <button type="button" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="mono-sm">Reset</button>
+            </div>
+
+            <!-- Opacity Slider -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Opacity</span>
+                <span id="popover-opacity-val" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">84%</span>
+              </div>
+              <input id="popover-opacity-range" type="range" min="0" max="100" value="84" aria-label="Layer opacity" class="w-full h-1.5 rounded-full bg-surface-elevated accent-white cursor-pointer">
+            </div>
+
+            <!-- Quick Blend Pills -->
+            <div class="grid grid-cols-3 gap-1 p-1 rounded bg-canvas border border-border-hairline">
+              <button type="button" class="py-1 rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Normal</button>
+              <button type="button" class="py-1 rounded-xs accent-pill bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">Screen</button>
+              <button type="button" class="py-1 rounded-xs font-label text-label-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="label-sm">Overlay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DROPDOWN -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">02 • Custom Dropdown</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Selectable</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Trigger -->
+          <button id="dropdown-trigger" type="button" aria-expanded="true" class="w-full h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong flex items-center justify-between text-on-surface hover:border-on-surface transition-colors">
+            <span id="dropdown-selected-label" class="font-body text-body-sm" data-design-text-token="body-sm">H.264 / AVC (Hardware)</span>
+            <span class="material-symbols-outlined text-[17px] text-on-surface-muted" aria-hidden="true">unfold_more</span>
+          </button>
+
+          <!-- Custom Dropdown Menu -->
+          <div id="custom-dropdown" role="listbox" class="w-full rounded-lg bg-surface-card border border-border-strong py-1.5 flex flex-col">
+            <div class="px-3 py-1 font-mono text-mono-sm text-on-surface-subtle uppercase" data-design-text-token="mono-sm">GPU Accelerated</div>
+
+            <button type="button" data-val="H.264 / AVC (Hardware)" class="dd-opt w-full px-3 py-2 flex items-center justify-between bg-surface-elevated text-on-surface text-left">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[15px] text-on-surface" aria-hidden="true">check</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">H.264 / AVC</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded bg-canvas border border-border-hairline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">NVENC</span>
+            </button>
+
+            <button type="button" data-val="H.265 / HEVC (10-bit)" class="dd-opt w-full px-3 py-2 flex items-center justify-between text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated text-left transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-4"></span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">H.265 / HEVC (10-bit)</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded bg-canvas border border-border-hairline font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">AMF</span>
+            </button>
+
+            <div class="my-1 border-t border-border-hairline"></div>
+            <div class="px-3 py-1 font-mono text-mono-sm text-on-surface-subtle uppercase" data-design-text-token="mono-sm">Master / Lossless</div>
+
+            <button type="button" data-val="AV1 (High Efficiency)" class="dd-opt w-full px-3 py-2 flex items-center justify-between text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated text-left transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="w-4"></span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">AV1 (High Efficiency)</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded bg-canvas border border-border-hairline font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">QSV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DATEPICKER -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">03 • Datepicker</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Tabular Grid</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Trigger -->
+          <button type="button" class="w-full h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong flex items-center justify-between text-on-surface">
+            <span id="date-display" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">19 Dec 2026</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">calendar_today</span>
+          </button>
+
+          <!-- Custom Calendar -->
+          <div class="rounded-lg bg-surface-card border border-border-strong p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <button type="button" aria-label="Previous month" class="w-7 h-7 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">December 2026</span>
+              <button type="button" aria-label="Next month" class="w-7 h-7 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm text-on-surface-subtle">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center font-mono text-mono-sm tabular-nums">
+              <span class="py-1 text-on-surface-subtle">30</span>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">1</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">2</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">3</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">4</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">5</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">6</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">14</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">15</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">16</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">17</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface-muted hover:bg-surface-elevated">18</button>
+              <button type="button" class="cal-day accent-pill py-1 rounded bg-accent text-on-accent font-medium">19</button>
+              <button type="button" class="cal-day py-1 rounded text-on-surface hover:bg-surface-elevated">20</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TIMEPICKER -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">04 • Timepicker</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">60 FPS SMPTE</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Trigger -->
+          <button type="button" class="w-full h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong flex items-center justify-between text-on-surface">
+            <span id="timecode-display" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">00 : 01 : 24 : 18</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">schedule</span>
+          </button>
+
+          <!-- Custom Timecode Stepper -->
+          <div class="rounded-lg bg-surface-card border border-border-strong p-gutter-md flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-4 gap-gutter-sm text-center">
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" data-unit="hh" data-delta="1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_up</span></button>
+                <span id="tc-hh" class="font-mono text-headline-md text-on-surface tabular-nums">00</span>
+                <button type="button" data-unit="hh" data-delta="-1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_down</span></button>
+                <span class="font-mono text-mono-sm text-on-surface-subtle">HR</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" data-unit="mm" data-delta="1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_up</span></button>
+                <span id="tc-mm" class="font-mono text-headline-md text-on-surface tabular-nums">01</span>
+                <button type="button" data-unit="mm" data-delta="-1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_down</span></button>
+                <span class="font-mono text-mono-sm text-on-surface-subtle">MIN</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" data-unit="ss" data-delta="1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_up</span></button>
+                <span id="tc-ss" class="font-mono text-headline-md text-on-surface tabular-nums">24</span>
+                <button type="button" data-unit="ss" data-delta="-1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_down</span></button>
+                <span class="font-mono text-mono-sm text-on-surface-subtle">SEC</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" data-unit="ff" data-delta="1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_up</span></button>
+                <span id="tc-ff" class="font-mono text-headline-md text-on-surface tabular-nums">18</span>
+                <button type="button" data-unit="ff" data-delta="-1" class="tc-step w-full h-6 rounded bg-surface-elevated hover:bg-surface-hover flex items-center justify-center text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">keyboard_arrow_down</span></button>
+                <span class="font-mono text-mono-sm text-on-surface-subtle">FRM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DATETIME PICKER -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">05 • Datetime Picker</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Cloud Queue</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Trigger -->
+          <button type="button" class="w-full h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong flex items-center justify-between text-on-surface">
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">19 Dec 2026 • 14:30 WIB</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">event</span>
+          </button>
+
+          <!-- Custom Split Datetime Popover -->
+          <div class="rounded-lg bg-surface-card border border-border-strong overflow-hidden grid grid-cols-12">
+            <!-- Left Mini Date -->
+            <div class="col-span-7 p-gutter-md border-r border-border-hairline flex flex-col gap-2">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Dec 2026</span>
+              <div class="grid grid-cols-5 gap-1 text-center font-mono text-mono-sm tabular-nums">
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">16</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">17</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">18</button>
+                <button type="button" class="py-1 rounded accent-pill bg-accent text-on-accent font-medium">19</button>
+                <button type="button" class="py-1 rounded text-on-surface hover:bg-surface-elevated">20</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">21</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">22</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">23</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">24</button>
+                <button type="button" class="py-1 rounded text-on-surface-muted hover:bg-surface-elevated">25</button>
+              </div>
+            </div>
+
+            <!-- Right Time Slot List -->
+            <div class="col-span-5 p-gutter-sm flex flex-col gap-1 bg-canvas/40">
+              <button type="button" class="py-1 px-2 rounded font-mono text-mono-sm text-on-surface-muted hover:bg-surface-elevated text-left">14:00</button>
+              <button type="button" class="py-1 px-2 rounded accent-pill bg-accent text-on-accent font-mono text-mono-sm text-left">14:30</button>
+              <button type="button" class="py-1 px-2 rounded font-mono text-mono-sm text-on-surface-muted hover:bg-surface-elevated text-left">15:00</button>
+              <button type="button" class="py-1 px-2 rounded font-mono text-mono-sm text-on-surface-muted hover:bg-surface-elevated text-left">15:30</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. COLOUR PICKER -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">06 • Colour Picker</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">HSB + Alpha</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Trigger -->
+          <button type="button" class="w-full h-9 px-gutter-md rounded bg-surface-elevated border border-border-strong flex items-center justify-between text-on-surface">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-xs border border-border-strong accent-bg"></span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">#FFFFFF • 100%</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">palette</span>
+          </button>
+
+          <!-- Custom Colour Picker -->
+          <div class="rounded-lg bg-surface-card border border-border-strong p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="relative w-full h-24 rounded border border-border-strong overflow-hidden" style="background-color: #FF0000; background-image: linear-gradient(to top, #000000, transparent), linear-gradient(to right, #FFFFFF, transparent);">
+              <span class="absolute w-3.5 h-3.5 rounded-full border-2 border-on-surface -translate-x-1/2 -translate-y-1/2" style="left: 12%; top: 14%;"></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full border border-border-hairline" style="background: linear-gradient(to right, #FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF, #FF00FF, #FF0000);"></div>
+            <div class="w-full h-2.5 rounded-full border border-border-hairline checkerboard-bg relative overflow-hidden">
+              <div class="absolute inset-0" style="background: linear-gradient(to right, transparent, #FFFFFF);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ALERT -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">07 • Status Alerts</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Dismissible</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Success Alert -->
+          <div role="status" class="rounded-md bg-surface-card border border-border-hairline border-l-2 border-l-success p-gutter-md flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[17px] text-success mt-0.5" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Export Complete</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">42.8 MB • NVENC 18s</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Dismiss alert" class="text-on-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">close</span></button>
+          </div>
+
+          <!-- Warning Alert -->
+          <div role="alert" class="rounded-md bg-surface-card border border-border-hairline border-l-2 border-l-warning p-gutter-md flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[17px] text-warning mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">High VRAM Usage (88%)</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Performance Mode recommended.</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Dismiss alert" class="text-on-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">close</span></button>
+          </div>
+
+          <!-- Error Alert -->
+          <div role="alert" class="rounded-md bg-surface-card border border-border-hairline border-l-2 border-l-error p-gutter-md flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[17px] text-error mt-0.5" aria-hidden="true">error</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Missing Font Asset</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Inter-SemiBold.ttf</span>
+              </div>
+            </div>
+            <button type="button" aria-label="Dismiss alert" class="text-on-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[15px]">close</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DIALOG -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">08 • Confirmation Dialog</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Focused Action</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-card border border-border-strong p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-9 h-9 rounded-md bg-surface-elevated border border-border-strong flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">delete_forever</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Discard Keyframes?</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Removing 12 keyframes from Title Text — Kinetic cannot be undone after closing.</p>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="w-3.5 h-3.5 rounded-xs bg-surface-elevated border-border-strong text-on-surface focus:ring-0">
+            <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Don&#39;t ask again for this session</span>
+          </label>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border-hairline">
+            <button type="button" class="h-8 px-gutter-md rounded bg-surface-elevated border border-border-strong font-label text-label-sm text-on-surface hover:bg-surface-hover" data-design-text-token="label-sm">Cancel</button>
+            <button type="button" class="h-8 px-gutter-md rounded bg-error text-on-accent font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Discard Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. MODAL -->
+      <section class="rounded-lg bg-sidebar border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-subtle tracking-wider uppercase" data-design-text-token="label-sm">09 • Interactive Modal</span>
+          <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">Rich Form</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-card border border-border-strong overflow-hidden flex flex-col">
+          <!-- Modal Header -->
+          <div class="px-gutter-lg py-gutter-md border-b border-border-hairline flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Save Export Preset</h2>
+            <button type="button" aria-label="Close modal" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="preset-name-input" class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Preset Name</label>
+              <input id="preset-name-input" type="text" value="YouTube 1080p60 Master" class="h-9 px-gutter-md rounded bg-surface-elevated border border-border-hairline focus:border-border-strong font-body text-body-sm text-on-surface focus:ring-0 focus:outline-none">
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-surface-elevated border border-border-hairline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">H.264</span>
+              <span class="px-2 py-0.5 rounded bg-surface-elevated border border-border-hairline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">20 Mbps VBR</span>
+              <span class="px-2 py-0.5 rounded bg-surface-elevated border border-border-hairline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">60 FPS</span>
+            </div>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="px-gutter-lg py-gutter-md bg-sidebar border-t border-border-hairline flex items-center justify-end gap-gutter-sm">
+            <button type="button" class="h-8 px-gutter-md rounded bg-surface-elevated border border-border-strong font-label text-label-sm text-on-surface hover:bg-surface-hover" data-design-text-token="label-sm">Cancel</button>
+            <button type="button" class="accent-pill h-8 px-gutter-lg rounded bg-accent text-on-accent font-label text-label-sm hover:opacity-90" data-design-text-token="label-sm">Save Preset</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Live Interactive Overlay Backdrop for Testing Dialog / Modal -->
+  <div id="live-overlay" hidden class="fixed inset-0 z-50 bg-canvas/85 flex items-center justify-center p-gutter-xl">
+    <div id="live-overlay-card" class="w-[420px] rounded-lg bg-surface-card border border-border-strong p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <h2 id="live-overlay-title" class="font-headline text-headline-sm text-on-surface">Confirm Action</h2>
+        <button id="close-live-overlay" type="button" aria-label="Close overlay" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      </div>
+      <p id="live-overlay-body" class="font-body text-body-sm text-on-surface-muted">This is a live matte Framern overlay triggered from the toolbar.</p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border-hairline">
+        <button id="cancel-live-overlay" type="button" class="h-8 px-gutter-md rounded bg-surface-elevated border border-border-strong font-label text-label-sm text-on-surface">Cancel</button>
+        <button id="confirm-live-overlay" type="button" class="accent-pill h-8 px-gutter-lg rounded bg-accent text-on-accent font-label text-label-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const opacityRange = document.getElementById('popover-opacity-range');
+      const opacityVal = document.getElementById('popover-opacity-val');
+      opacityRange.addEventListener('input', () => {
+        opacityVal.textContent = `${opacityRange.value}%`;
+      });
+
+      const ddLabel = document.getElementById('dropdown-selected-label');
+      document.querySelectorAll('.dd-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          ddLabel.textContent = opt.dataset.val;
+        });
+      });
+
+      const tc = { hh: 0, mm: 1, ss: 24, ff: 18 };
+      const maxMap = { hh: 23, mm: 59, ss: 59, ff: 59 };
+      const tcDisp = document.getElementById('timecode-display');
+      const pad = (n) => String(n).padStart(2, '0');
+
+      document.querySelectorAll('.tc-step').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const u = btn.dataset.unit;
+          const d = Number(btn.dataset.delta);
+          tc[u] = (tc[u] + d + maxMap[u] + 1) % (maxMap[u] + 1);
+          document.getElementById(`tc-${u}`).textContent = pad(tc[u]);
+          tcDisp.textContent = `${pad(tc.hh)} : ${pad(tc.mm)} : ${pad(tc.ss)} : ${pad(tc.ff)}`;
+        });
+      });
+
+      const overlay = document.getElementById('live-overlay');
+      const overlayTitle = document.getElementById('live-overlay-title');
+      const overlayBody = document.getElementById('live-overlay-body');
+
+      document.getElementById('open-live-dialog-btn').addEventListener('click', () => {
+        overlayTitle.textContent = 'Discard Unsaved Keyframes?';
+        overlayBody.textContent = 'Removing 12 keyframes from Title Text — Kinetic cannot be undone after closing.';
+        overlay.hidden = false;
+      });
+
+      document.getElementById('open-live-modal-btn').addEventListener('click', () => {
+        overlayTitle.textContent = 'Save Custom Export Preset';
+        overlayBody.textContent = 'Save H.264 / 20 Mbps VBR / 60 FPS configuration to your local workspace & NyrCircle cloud.';
+        overlay.hidden = false;
+      });
+
+      ['close-live-overlay', 'cancel-live-overlay', 'confirm-live-overlay'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          overlay.hidden = true;
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

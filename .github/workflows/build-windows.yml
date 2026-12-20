@@ -1,0 +1,110 @@
+name: Build Windows (Tahap 1)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  DOTNET_NOLOGO: true
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # --- Native toolchain (MSVC + CMake) untuk engine-cpp ---
+      - name: Setup MSVC developer command prompt
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Setup CMake
+        uses: jwlawson/actions-setup-cmake@v2
+        with:
+          cmake-version: '3.28.x'
+
+      # --- Node.js untuk ui-ts (Vite) ---
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ui-ts/package-lock.json
+
+      # --- Rust untuk Tauri ---
+      - name: Setup Rust toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          target: x86_64-pc-windows-msvc
+          override: true
+
+      # --- Build framern_engine.dll (C++20 / D3D11, tanpa dependensi eksternal) ---
+      - name: Configure CMake (engine-cpp)
+        run: cmake -S engine-cpp -B engine-cpp/build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build framern_engine.dll
+        run: cmake --build engine-cpp/build --config Release --verbose
+
+      # --- Build frontend ui-ts (mode native untuk bundling production) ---
+      - name: Install ui-ts dependencies
+        working-directory: ui-ts
+        run: npm ci
+
+      - name: Typecheck ui-ts (tsc --noEmit)
+        working-directory: ui-ts
+        run: ../node_modules/.bin/tsc.cmd --noEmit -p tsconfig.json
+
+      - name: Build ui-ts (Vite production, VITE_ENGINE_MODE=native)
+        working-directory: ui-ts
+        env:
+          VITE_ENGINE_MODE: native
+        run: npm run build
+
+      # --- Verifikasi DLL native ada dan > 0 byte sebelum bundling Tauri ---
+      - name: Verify framern_engine.dll exists and is non-empty
+        run: |
+          $dll = "src-tauri/native/framern_engine.dll"
+          if (-not (Test-Path $dll)) {
+            Write-Error "framern_engine.dll tidak ditemukan di $dll"
+            exit 1
+          }
+          $size = (Get-Item $dll).Length
+          if ($size -le 0) {
+            Write-Error "framern_engine.dll kosong (0 byte) di $dll"
+            exit 1
+          }
+          Write-Host "framern_engine.dll OK: $size byte"
+
+      # --- Bundling Tauri (.exe + .msi) ---
+      - name: Cache cargo registry, bin & target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: cargo-${{ runner.os }}-build-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-build-
+
+      - name: Install Tauri CLI (pinned Tauri v2)
+        working-directory: src-tauri
+        run: cargo install tauri-cli --version 2
+
+      - name: Build Tauri application (.exe + .msi)
+        working-directory: src-tauri
+        run: cargo tauri build
+
+      - name: Publish artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: framern-windows
+          path: |
+            src-tauri/target/release/bundle/*.exe
+            src-tauri/target/release/bundle/*.msi
+            engine-cpp/build/Release/framern_engine.dll
+          retention-days: 7

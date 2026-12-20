@@ -1,0 +1,6 @@
+{
+  "name": "Framern Studio",
+  "description": "Desktop Motion Graphics, Video, and Photo Editor Studio by Nyrven.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

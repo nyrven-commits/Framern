@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Home — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full flex bg-canvas">
+
+    <!-- Fixed Slim Left Sidebar (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-screen bg-sidebar border-r border-border-hairline flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header: Nyrven Logo + FRAMERN BY NYRVEN -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs pt-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-8 h-8 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest mt-1 leading-none" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" aria-current="page" class="accent-pill flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent transition-transform duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#tutorial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_lesson</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutorial</span>
+          </a>
+          <a href="#new-project" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Project</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+        </nav>
+
+        <!-- Hairline Divider -->
+        <div class="border-t border-border-hairline" role="separator"></div>
+
+        <!-- Secondary Navigation -->
+        <nav aria-label="Secondary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#faq" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
+          </a>
+          <a href="#report-bug" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report Bug</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Compact User Profile Card -->
+      <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">NS</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nyrven Studio</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Pro License</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Minimal Bar (56px) -->
+      <header class="h-[56px] shrink-0 bg-sidebar border-b border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Search Input -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-[380px] h-9 rounded bg-surface-elevated border border-border-hairline focus-within:border-border-strong">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-subtle ml-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" aria-label="Search projects, templates, tutorials" placeholder="Search projects, templates, tutorials..." class="w-full bg-transparent border-0 px-gutter-sm py-1 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="mr-2 px-1.5 py-0.5 rounded bg-surface-card border border-border-hairline font-mono text-mono-sm text-on-surface-subtle hover:text-on-surface">
+            <span data-design-text-token="mono-sm">Ctrl+K</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: NyrCircle Cloud Sync + Bell + Windows Window Chrome -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-border-hairline">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cloud Synced</span>
+          </div>
+
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+            <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- Neutral Windows Frameless Window Controls -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-border-hairline" aria-label="Window controls">
+            <button type="button" aria-label="Minimize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Maximize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+            </button>
+            <button type="button" aria-label="Close window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace Content -->
+      <main class="flex-1 px-page-margin py-gutter-xl flex flex-col gap-gutter-xl overflow-y-auto">
+
+        <!-- 1. Sleek Monochrome Hero Banner -->
+        <section aria-label="Studio Hero" class="relative rounded-xl bg-surface-card border border-border-hairline overflow-hidden min-h-[210px] flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHwAMHMWDbRJSTYJlrmmJg0ykdSQC6IiZfs_yfRbl84d4uzr5I7ka-EJfN2hmFwApphTl_7gRCv_wF0dpvX9BkOpUa5tkuor79PoK88TmIYr31-S4YKW3N4Dc0kHp_g-jnhSHZuGgh7Bp2ctx9TCozuwNQ5kMl0fLWNLzcMO6tjbI0l0QSwwOs0e4qwDehbHVSNKM6IVqR7MV0gqb52Gwdv0nMCKl3fenYK-iinBC1YjRDBnPb1zm-chqWXA" alt="Abstract sharp white geometric light-streak graphics" class="absolute inset-y-0 right-0 w-[62%] h-full object-cover opacity-85 pointer-events-none" data-stitch-original-src="889f148e5228c30c===../../images/hero_light_streaks.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface-card via-surface-card/90 to-transparent pointer-events-none"></div>
+
+          <div class="relative z-10 px-section py-gutter-xl flex flex-col gap-gutter-lg max-w-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Create Motion Without Limits</h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Desktop Motion Graphics, Video, and Photo Editor Studio
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="accent-pill inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-transform duration-shell-spring ease-shell-spring">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">New Project</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface border border-border-strong hover:bg-surface-hover hover:scale-[1.02] active:scale-[0.98] transition-transform duration-shell-spring ease-shell-spring">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Open Tutorial</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Quick Start Section (4 Horizontal Monochrome Action Cards) -->
+        <section aria-label="Quick Start" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Quick Start</h2>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline px-gutter-lg py-gutter-md flex items-center gap-gutter-md hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="w-10 h-10 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">smart_display</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Video Edit</h3>
+                <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">16:9 • 1080p 60 FPS</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline px-gutter-lg py-gutter-md flex items-center gap-gutter-md hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="w-10 h-10 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">auto_awesome</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Motion</h3>
+                <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">1:1 • 60 FPS</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline px-gutter-lg py-gutter-md flex items-center gap-gutter-md hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="w-10 h-10 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">photo_library</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Photo Frame</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Photo &amp; Frame</p>
+              </div>
+            </div>
+
+            <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline px-gutter-lg py-gutter-md flex items-center gap-gutter-md hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="w-10 h-10 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">code</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Import XML</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Alight Motion XML</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Recent Projects Section -->
+        <section aria-label="Recent Projects" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Projects</h2>
+            <a href="#projects" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors" data-design-text-token="label-sm">View All</a>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Project 1: Kinetic Opener -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline overflow-hidden flex flex-col hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="relative w-full aspect-video bg-canvas overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9hraQEQnSYXgoxPbuAP-nXHDCos3BbNo-2JlsE-Jgg9zhdDVkJVSFO8DKOEwFzCO-f0iKdGPNukOXWjdSpKh6TDAkWE842fY-xnF0d63M1Q4wW8ttTt4HnGJoHglXvV80X0k3IDtuUI0kHLxWgFgG4TFg4-bC8rwR8pqycoSbYJnLHjbSSybw6W-z-yaEuXyuiB1exrFKrl9pX55DBckbjOQOVpcn_DWwQdsHd3MAubPrBtD2siqcX0IDMyA" alt="Kinetic Opener wave motion preview" class="w-full h-full object-cover" data-stitch-original-src="6d90367f194b79b8===../../images/thumb_kinetic_opener.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-xs bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">1080p • 60 FPS</span>
+                <button type="button" aria-label="Project options for Kinetic Opener" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-xs bg-sidebar border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Kinetic Opener</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Edited 2h ago</p>
+              </div>
+            </article>
+
+            <!-- Project 2: Chromatic Reel -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline overflow-hidden flex flex-col hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="relative w-full aspect-video bg-canvas overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6KP8aeIor9HDR0Ruxy4k7bsikPIawue44g6IHsSdvLuuZG_DV7AwolH-4-rw9ukG4y2e0SHSlvcQOFoOzk26TZriBJ1KXw560giyOb-odu8svwBa-pAov53BxzBC7y4O_mfKyaqb5F-QISdrIl21L78fH-dHDTC9nuLdYeCDQxA39ASIuW-C0rsamS5JoHSAngpiGGu0QG1LTtDI0hCOUI_xGzXrqYJDPgeU6F61iI8M_kBejQuGTj9S1eQQ1" alt="Chromatic Reel geometric prism preview" class="w-full h-full object-cover" data-stitch-original-src="73e09b4603a5db08===../../images/thumb_chromatic_reel.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-xs bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4K • 60 FPS</span>
+                <button type="button" aria-label="Project options for Chromatic Reel" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-xs bg-sidebar border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Chromatic Reel</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Edited 1d ago</p>
+              </div>
+            </article>
+
+            <!-- Project 3: Logo Reveal -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline overflow-hidden flex flex-col hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="relative w-full aspect-video bg-canvas overflow-hidden flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Logo Reveal Nyrven angular N mark" class="w-16 h-16 object-contain" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-xs bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">1:1 • 60 FPS</span>
+                <button type="button" aria-label="Project options for Logo Reveal" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-xs bg-sidebar border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Logo Reveal</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Edited 3d ago</p>
+              </div>
+            </article>
+
+            <!-- Project 4: Poster Frame -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-surface-card border border-border-hairline overflow-hidden flex flex-col hover:border-border-strong hover:scale-[1.015] transition-transform duration-card-stagger ease-card-stagger cursor-pointer">
+              <div class="relative w-full aspect-video bg-canvas overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWqtg2CqiGR3N4ZMeGzvQLAlplp1f_iv2dURY7aTBsio-OlE2j8tOWxN6Bd8JzuyOHiMBCTjTAclTbt_-uWyLdNRNQ91WlwgMiliApmVsITXSXM66krJBIvoaQ_NFmO6GkyZIi-WnhxAd7jsrQc3yCNDWlDHqhK9hAq9HspbW1oiXXY6O1r22q7wy8ZFGjlUDCMY_TULf1uca9f3JhWf51UOHBC2PFE0LJPmoA7WFf2DvcJoKQBXxuFqb_Mw" alt="Poster Frame layered monochrome composition" class="w-full h-full object-cover" data-stitch-original-src="1b8cfc87ed94ddd7===../../images/thumb_poster_frame.jpg">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-xs bg-sidebar border border-border-hairline font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">3:4 • Frame</span>
+                <button type="button" aria-label="Project options for Poster Frame" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-xs bg-sidebar border border-border-hairline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Poster Frame</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Edited 5d ago</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

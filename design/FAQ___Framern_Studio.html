@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>FAQ — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full flex bg-canvas">
+
+    <!-- Fixed Slim Left Sidebar (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-screen bg-sidebar border-r border-border-hairline flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header: Nyrven Logo + FRAMERN BY NYRVEN -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs pt-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-8 h-8 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest mt-1 leading-none" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#tutorial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_lesson</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutorial</span>
+          </a>
+          <a href="#new-project" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Project</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+        </nav>
+
+        <!-- Hairline Divider -->
+        <div class="border-t border-border-hairline" role="separator"></div>
+
+        <!-- Secondary Navigation -->
+        <nav aria-label="Secondary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#faq" aria-current="page" class="accent-pill flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent transition-transform duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
+          </a>
+          <a href="#report-bug" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report Bug</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Compact User Profile Card -->
+      <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">NS</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nyrven Studio</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Pro License</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Minimal Bar (56px) -->
+      <header class="h-[56px] shrink-0 bg-sidebar border-b border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Search Input -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-[380px] h-9 rounded bg-surface-elevated border border-border-hairline focus-within:border-border-strong">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-subtle ml-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" aria-label="Search projects, templates, tutorials" placeholder="Search projects, templates, tutorials..." class="w-full bg-transparent border-0 px-gutter-sm py-1 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="mr-2 px-1.5 py-0.5 rounded bg-surface-card border border-border-hairline font-mono text-mono-sm text-on-surface-subtle hover:text-on-surface">
+            <span data-design-text-token="mono-sm">Ctrl+K</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: NyrCircle Cloud Sync + Bell + Windows Window Chrome -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-border-hairline">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cloud Synced</span>
+          </div>
+
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+            <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- Neutral Windows Frameless Window Controls -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-border-hairline" aria-label="Window controls">
+            <button type="button" aria-label="Minimize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Maximize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+            </button>
+            <button type="button" aria-label="Close window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace Content -->
+      <main class="flex-1 px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl overflow-y-auto">
+        <div class="max-w-[920px] w-full mx-auto flex flex-col items-center gap-gutter-lg">
+
+          <!-- 1. Centered Header & Search -->
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Frequently Asked Questions</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Quick answers for editing, Performance Mode, XML imports, and export settings.</p>
+          </div>
+
+          <div class="relative flex items-center w-[500px] h-10 rounded-md bg-surface-card border border-border-hairline focus-within:border-border-strong">
+            <span class="material-symbols-outlined text-[17px] text-on-surface-subtle ml-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="faq-search" type="search" aria-label="Search questions, shortcuts, or export codecs" placeholder="Search questions, shortcuts, or export codecs..." class="w-full bg-transparent border-0 px-gutter-sm py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none">
+            <span class="mr-2.5 px-2 py-0.5 rounded bg-surface-elevated border border-border-hairline font-mono text-mono-sm text-on-surface-subtle shrink-0" data-design-text-token="mono-sm">Ctrl + K</span>
+          </div>
+
+          <!-- 2. Centered Category Chip Bar -->
+          <div class="flex items-center justify-center flex-wrap gap-gutter-sm" role="tablist" aria-label="FAQ categories">
+            <button type="button" data-cat="all" aria-selected="true" class="faq-chip accent-pill h-8 px-3.5 rounded-full bg-accent text-on-accent font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">All</button>
+            <button type="button" data-cat="general" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">General</button>
+            <button type="button" data-cat="performance" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Performance Mode</button>
+            <button type="button" data-cat="effects" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Effects &amp; Shaders</button>
+            <button type="button" data-cat="xml" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Alight Motion XML</button>
+            <button type="button" data-cat="export" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Export &amp; Codecs</button>
+            <button type="button" data-cat="cloud" aria-selected="false" class="faq-chip h-8 px-3.5 rounded-full bg-surface-card text-on-surface-muted border border-border-hairline hover:text-on-surface hover:border-border-strong font-label text-label-sm transition-all duration-shell-spring" data-design-text-token="label-sm">Account &amp; Cloud</button>
+          </div>
+
+          <!-- 3. Vertical Stack of 6 Accordion Cards -->
+          <section aria-label="Questions and answers" class="w-full flex flex-col gap-gutter-sm">
+
+            <!-- Item 1 (Expanded by default) -->
+            <div data-cat="performance" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="true" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How does Performance Mode keep editing smooth?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">remove</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0">
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Performance Mode disables heavy UI effects like backdrop blurs, ambient lighting, and neon glows while keeping essential transform and opacity animations fully interactive at 60–120 FPS. This frees up GPU bandwidth and VRAM, ensuring dedicated hardware resources are prioritized entirely on rendering the canvas preview without stuttering.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div data-cat="xml" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Can I import Alight Motion XML projects?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">add</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0" hidden>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Yes. Framern natively parses standard Alight Motion XML packages, mapping keyframes, cubic bezier easing curves, parent-child groups, and supported shader effects directly onto your desktop timeline.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div data-cat="general" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How do I change the default white accent color?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">add</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0" hidden>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Open Settings from the left sidebar and select Appearance. You can pick one of the preset accent swatches or dial in any custom HEX/RGBA value using the Custom Colour Picker.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div data-cat="export" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Which hardware encoders are supported on Windows?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">add</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0" hidden>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Framern supports NVIDIA NVENC (H.264 / HEVC / AV1), AMD AMF, and Intel Quick Sync Video alongside lossless PNG/EXR image sequence exports.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div data-cat="cloud" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Does Framern work completely offline?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">add</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0" hidden>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Yes. All project files, shaders, fonts, and rendering pipelines run locally on your Windows machine. NyrCircle Cloud Sync runs only when you are online and signed in.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div data-cat="effects" class="faq-item rounded-lg bg-surface-card border border-border-hairline overflow-hidden transition-colors duration-shell-spring">
+              <button type="button" aria-expanded="false" class="faq-trigger w-full px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-surface-elevated/50 transition-colors">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How are 183 effects organized and cached locally?</span>
+                <span class="faq-icon material-symbols-outlined text-[18px] text-on-surface-muted shrink-0" aria-hidden="true">add</span>
+              </button>
+              <div class="faq-panel px-gutter-xl pb-gutter-lg pt-0" hidden>
+                <p class="font-body text-body-md text-on-surface-muted leading-relaxed" data-design-text-token="body-md">
+                  Effects are grouped into Blur, Color &amp; Light, Distortion, 3D Camera, and Procedural categories. Compiled WGSL/GLSL shader caches are stored locally so effects load instantaneously across sessions.
+                </p>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- 4. Bottom Horizontal Help Banner -->
+          <section aria-label="Additional support" class="w-full rounded-lg bg-surface-card border border-border-hairline px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Still need help?</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Can&#39;t find what you&#39;re looking for? Explore tutorials or file a ticket.</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-md shrink-0">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-9 px-gutter-lg rounded bg-surface-elevated text-on-surface border border-border-strong hover:bg-surface-hover font-label text-label-lg transition-colors duration-shell-spring" data-design-text-token="label-lg">Read Tutorials</button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="accent-pill h-9 px-gutter-lg rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg transition-opacity duration-shell-spring" data-design-text-token="label-lg">Report a Bug</button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.faq-chip');
+      const items = document.querySelectorAll('.faq-item');
+      const triggers = document.querySelectorAll('.faq-trigger');
+      const searchInput = document.getElementById('faq-search');
+
+      let activeCat = 'all';
+      let query = '';
+
+      function filterFaq() {
+        items.forEach((item) => {
+          const matchesCat = activeCat === 'all' || item.dataset.cat === activeCat;
+          const text = item.textContent.toLowerCase();
+          const matchesQuery = !query || text.includes(query);
+          item.hidden = !(matchesCat && matchesQuery);
+        });
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCat = chip.dataset.cat;
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-selected', String(active));
+            c.classList.toggle('accent-pill', active);
+            c.classList.toggle('bg-accent', active);
+            c.classList.toggle('text-on-accent', active);
+            c.classList.toggle('bg-surface-card', !active);
+            c.classList.toggle('text-on-surface-muted', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-border-hairline', !active);
+          });
+          filterFaq();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        query = e.target.value.trim().toLowerCase();
+        filterFaq();
+      });
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const item = trigger.closest('.faq-item');
+          const panel = item.querySelector('.faq-panel');
+          const icon = trigger.querySelector('.faq-icon');
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          panel.hidden = expanded;
+          icon.textContent = expanded ? 'add' : 'remove';
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

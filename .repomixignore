@@ -1,0 +1,7 @@
+.refs/
+node_modules/
+ui-ts/dist/
+engine-cpp/build/
+src-tauri/target/
+*.lock
+package-lock.json

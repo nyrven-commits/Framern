@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>New Project — Framern by Nyrven</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6742d33c1a850cbc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FFFFFF',
+        'on-accent': '#050505',
+        'canvas': '#050505',
+        'sidebar': '#08080A',
+        'surface-card': '#0F0F11',
+        'surface-elevated': '#16161A',
+        'surface-hover': '#1E1E24',
+        'on-surface': '#F4F4F6',
+        'on-surface-muted': '#A1A1AA',
+        'on-surface-subtle': '#8E8E98',
+        'border-hairline': '#1E1E22',
+        'border-strong': '#2E2E36',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'perf-snap': '120ms',
+        'perf-feedback': '160ms',
+        'shell-spring': '280ms',
+        'card-stagger': '320ms',
+      },
+      transitionDelay: {
+        'perf-snap': '0ms',
+        'perf-feedback': '0ms',
+        'shell-spring': '0ms',
+        'card-stagger': '40ms',
+      },
+      transitionTimingFunction: {
+        'perf-snap': 'cubic-bezier(0.2, 0, 0, 1)',
+        'perf-feedback': 'ease-out',
+        'shell-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-stagger': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="7b92c6303fca73ff===../../theme.css">/* Framern Studio — Dark / Light Theme Token Overrides */
+#theme-toggle-btn .theme-icon-moon {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-sun {
+  display: none !important;
+}
+
+html[data-theme="light"] #theme-toggle-btn .theme-icon-moon {
+  display: inline-block !important;
+}
+
+html[data-theme="light"] {
+  --accent: #09090B !important;
+  --on-accent: #FFFFFF !important;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-canvas {
+  background-color: #F4F4F6 !important;
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .bg-sidebar {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-card {
+  background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .bg-surface-elevated {
+  background-color: #EFEFF2 !important;
+}
+
+html[data-theme="light"] .bg-surface-hover,
+html[data-theme="light"] .hover\:bg-surface-hover:hover,
+html[data-theme="light"] .hover\:bg-surface-elevated:hover {
+  background-color: #E4E4E9 !important;
+}
+
+html[data-theme="light"] .bg-accent {
+  background-color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-accent {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .text-on-surface {
+  color: #09090B !important;
+}
+
+html[data-theme="light"] .text-on-surface-muted {
+  color: #52525B !important;
+}
+
+html[data-theme="light"] .text-on-surface-subtle {
+  color: #71717A !important;
+}
+
+html[data-theme="light"] .border-border-hairline {
+  border-color: #E4E4E7 !important;
+}
+
+html[data-theme="light"] .border-border-strong {
+  border-color: #D4D4D8 !important;
+}
+
+html[data-theme="light"] .from-surface-card {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+}
+
+html[data-theme="light"] .via-surface-card\/90 {
+  --tw-gradient-via: rgb(255 255 255 / 0.9) var(--tw-gradient-via-position) !important;
+}
+
+html[data-theme="light"] img[src*="nyrven-logo"] {
+  filter: invert(1);
+}
+
+/* Subtle thin studio scrollbar for scrollable main panes */
+main::-webkit-scrollbar,
+.framern-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+main::-webkit-scrollbar-track,
+.framern-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+main::-webkit-scrollbar-thumb,
+.framern-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+main::-webkit-scrollbar-thumb:hover,
+.framern-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+html[data-theme="light"] main::-webkit-scrollbar-thumb,
+html[data-theme="light"] .framern-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FFFFFF;
+      --on-accent: #050505;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .accent-pill {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-screen w-full flex bg-canvas">
+
+    <!-- Fixed Slim Left Sidebar (220px) -->
+    <aside class="w-[220px] shrink-0 min-h-screen bg-sidebar border-r border-border-hairline flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header: Nyrven Logo + FRAMERN BY NYRVEN -->
+        <div class="flex items-center gap-gutter-md px-gutter-xs pt-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-WHfNkhtJSIsm1gxH2JghClzW-eq1H1sI7haW6EEwqvdiiDUIoWhDHLW1PU8_R7Pyn092aQxps84oyWl4iefYAOyJkIK-8SKuZSszs3gQ4pFtJi26vDI0dcNe3b3zItqgbA2Cr6coTlHVh3cgW8CYBUnsBwgXsVSwCEfvjSnZaiRH04Qrxfx8cPYV0XQbiZFkujTR0hA1NcM63hY8Av25k3CL49RLfspLQH8pLYtQQ3lGE0kngzPfO4E" alt="Nyrven geometric N logo" class="w-8 h-8 object-contain shrink-0" data-stitch-original-src="e98c6fff7f302610===../../uploads/nyrven-logo-572680.png">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface tracking-tight leading-none" data-design-text-token="headline-sm">FRAMERN</span>
+            <span class="font-label text-label-sm text-on-surface-subtle tracking-widest mt-1 leading-none" data-design-text-token="label-sm">BY NYRVEN</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#tutorial" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_lesson</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutorial</span>
+          </a>
+          <a href="#new-project" aria-current="page" class="accent-pill flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent transition-transform duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Project</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+        </nav>
+
+        <!-- Hairline Divider -->
+        <div class="border-t border-border-hairline" role="separator"></div>
+
+        <!-- Secondary Navigation -->
+        <nav aria-label="Secondary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#settings" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="#faq" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
+          </a>
+          <a href="#report-bug" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-shell-spring ease-shell-spring">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bug_report</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Report Bug</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Compact User Profile Card -->
+      <div class="rounded-lg bg-surface-card border border-border-hairline p-gutter-md flex items-center gap-gutter-md">
+        <div class="w-8 h-8 rounded bg-surface-elevated border border-border-hairline flex items-center justify-center shrink-0">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">NS</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Nyrven Studio</span>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Pro License</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Minimal Bar (56px) -->
+      <header class="h-[56px] shrink-0 bg-sidebar border-b border-border-hairline px-page-margin flex items-center justify-between gap-gutter-lg">
+        <!-- Search Input -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-[380px] h-9 rounded bg-surface-elevated border border-border-hairline focus-within:border-border-strong">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-subtle ml-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" aria-label="Search projects, templates, tutorials" placeholder="Search projects, templates, tutorials..." class="w-full bg-transparent border-0 px-gutter-sm py-1 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:ring-0 focus:outline-none">
+          <button type="submit" aria-label="Submit search" class="mr-2 px-1.5 py-0.5 rounded bg-surface-card border border-border-hairline font-mono text-mono-sm text-on-surface-subtle hover:text-on-surface">
+            <span data-design-text-token="mono-sm">Ctrl+K</span>
+          </button>
+        </form>
+
+        <!-- Right Controls: NyrCircle Cloud Sync + Bell + Windows Window Chrome -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-border-hairline">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Cloud Synced</span>
+          </div>
+
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle dark or light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px] theme-icon-sun" aria-hidden="true">light_mode</span>
+            <span class="material-symbols-outlined text-[18px] theme-icon-moon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated text-on-surface-muted border border-border-hairline hover:text-on-surface hover:bg-surface-hover transition-colors duration-perf-snap ease-perf-snap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <!-- Neutral Windows Frameless Window Controls -->
+          <div class="flex items-center gap-gutter-xs pl-gutter-sm border-l border-border-hairline" aria-label="Window controls">
+            <button type="button" aria-label="Minimize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Maximize window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_square</span>
+            </button>
+            <button type="button" aria-label="Close window" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-perf-snap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace Content -->
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+        <!-- Header Row -->
+        <div class="flex items-center justify-between gap-gutter-lg">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create New Project</h1>
+
+          <!-- Segmented Pill Toggle -->
+          <div class="inline-flex items-center p-1 rounded-lg bg-surface-card border border-border-hairline" role="tablist" aria-label="Creation type">
+            <button type="button" role="tab" aria-selected="true" class="accent-pill px-gutter-xl py-1.5 rounded bg-accent text-on-accent font-label text-label-lg transition-transform duration-shell-spring ease-shell-spring">
+              <span data-design-text-token="label-lg">Project</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="px-gutter-lg py-1.5 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-shell-spring">
+              <span data-design-text-token="label-lg">Element / Prefab</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Balanced 2-Column Layout -->
+        <div class="flex-1 grid grid-cols-[1.4fr_1fr] gap-gutter-xl items-stretch min-h-0">
+
+          <!-- Left Column: Live Aspect Ratio Preview + Quick Templates Card -->
+          <div class="flex flex-col gap-gutter-lg min-w-0">
+
+            <!-- Live Aspect Ratio Preview Box -->
+            <section aria-label="Aspect ratio preview" class="flex-1 rounded-xl bg-surface-card border border-border-hairline p-gutter-xl flex items-center justify-center relative overflow-hidden">
+              <!-- Outer Full-Span Crosshair Axis Lines -->
+              <div class="absolute inset-x-0 top-1/2 border-t border-border-hairline pointer-events-none" aria-hidden="true"></div>
+              <div class="absolute inset-y-0 left-1/2 border-l border-border-hairline pointer-events-none" aria-hidden="true"></div>
+
+              <!-- 16:9 Dashed Wireframe Frame -->
+              <div class="relative w-full h-full min-h-[320px] rounded bg-surface-card/60 border border-dashed border-border-strong flex items-center justify-center">
+                <!-- 4 Inner Crosshair Ticks -->
+                <svg viewBox="0 0 400 225" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                  <line x1="200" y1="36" x2="200" y2="62" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="187" y1="49" x2="213" y2="49" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="200" y1="163" x2="200" y2="189" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="187" y1="176" x2="213" y2="176" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="68" y1="112.5" x2="94" y2="112.5" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="81" y1="99.5" x2="81" y2="125.5" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="306" y1="112.5" x2="332" y2="112.5" stroke="#2E2E36" stroke-width="1"></line>
+                  <line x1="319" y1="99.5" x2="319" y2="125.5" stroke="#2E2E36" stroke-width="1"></line>
+                </svg>
+
+                <!-- Centered Readout -->
+                <div class="relative z-10 flex flex-col items-center gap-1 text-center">
+                  <span class="font-body text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1920 × 1080 px</span>
+                  <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">60 FPS</span>
+                  <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Black Background</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quick Templates Card -->
+            <section aria-label="Quick Templates" class="rounded-xl bg-surface-card border border-border-hairline p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Quick Templates</h2>
+              <div class="grid grid-cols-4 gap-gutter-md items-stretch">
+
+                <div role="button" tabindex="0" class="rounded-lg bg-surface-elevated/60 border border-border-hairline p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-border-strong hover:scale-[1.015] transition-transform duration-shell-spring cursor-pointer">
+                  <div class="w-12 h-9 rounded-xs bg-surface-elevated border border-border-strong flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Intro</span>
+                </div>
+
+                <div role="button" tabindex="0" class="rounded-lg bg-surface-elevated/60 border border-border-hairline p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-border-strong hover:scale-[1.015] transition-transform duration-shell-spring cursor-pointer">
+                  <div class="w-6 h-9 rounded-xs bg-surface-elevated border border-border-strong flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px] text-on-surface-muted" aria-hidden="true">play_arrow</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Reels</span>
+                </div>
+
+                <div role="button" tabindex="0" class="rounded-lg bg-surface-elevated/60 border border-border-hairline p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-border-strong hover:scale-[1.015] transition-transform duration-shell-spring cursor-pointer">
+                  <div class="w-8 h-9 rounded-xs bg-surface-elevated border border-border-strong flex flex-col items-center justify-center gap-0.5 p-1">
+                    <span class="w-full h-3 rounded-xs bg-border-strong" aria-hidden="true"></span>
+                    <span class="w-full h-1 bg-border-hairline" aria-hidden="true"></span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Poster</span>
+                </div>
+
+                <div role="button" tabindex="0" class="rounded-lg bg-surface-elevated/60 border border-border-hairline p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-border-strong hover:scale-[1.015] transition-transform duration-shell-spring cursor-pointer">
+                  <div class="w-12 h-9 rounded-xs bg-canvas border border-dashed border-border-strong flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">add</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Blank</span>
+                </div>
+
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Configuration Controls (flush on canvas like reference) -->
+          <section aria-label="Project Configuration" class="flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+
+              <!-- Project Name Input -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Project Name</span>
+                <div class="relative flex items-center">
+                  <input type="text" value="Untitled Project 01" class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 pr-9 font-body text-body-md text-on-surface focus:border-accent focus:ring-0 focus:outline-none">
+                  <button type="button" aria-label="Clear project name" class="absolute right-2.5 text-on-surface-subtle hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                  </button>
+                </div>
+              </label>
+
+              <!-- Aspect Ratio Preset Chips -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Aspect Ratio</span>
+                <div class="grid grid-cols-6 gap-gutter-sm">
+                  <button type="button" class="accent-pill py-1.5 rounded bg-accent text-on-accent font-mono text-mono-sm tabular-nums">
+                    <span data-design-text-token="mono-sm">16:9</span>
+                  </button>
+                  <button type="button" class="py-1.5 rounded bg-surface-card border border-border-hairline text-on-surface-muted hover:text-on-surface font-mono text-mono-sm tabular-nums">
+                    <span data-design-text-token="mono-sm">9:16</span>
+                  </button>
+                  <button type="button" class="py-1.5 rounded bg-surface-card border border-border-hairline text-on-surface-muted hover:text-on-surface font-mono text-mono-sm tabular-nums">
+                    <span data-design-text-token="mono-sm">4:5</span>
+                  </button>
+                  <button type="button" class="py-1.5 rounded bg-surface-card border border-border-hairline text-on-surface-muted hover:text-on-surface font-mono text-mono-sm tabular-nums">
+                    <span data-design-text-token="mono-sm">1:1</span>
+                  </button>
+                  <button type="button" class="py-1.5 rounded bg-surface-card border border-border-hairline text-on-surface-muted hover:text-on-surface font-mono text-mono-sm tabular-nums">
+                    <span data-design-text-token="mono-sm">4:3</span>
+                  </button>
+                  <button type="button" class="py-1.5 rounded bg-surface-card border border-border-hairline text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Custom</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Numeric Width x Height Boxes with Swap Button -->
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+                <input type="text" aria-label="Canvas width" value="1920" class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-accent focus:ring-0 focus:outline-none">
+                <button type="button" aria-label="Swap width and height" class="w-8 h-8 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+                </button>
+                <input type="text" aria-label="Canvas height" value="1080" class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-accent focus:ring-0 focus:outline-none">
+              </div>
+
+              <!-- Resolution Dropdown -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Resolution</span>
+                <select class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-accent focus:ring-0 focus:outline-none">
+                  <option>1080p (FHD)</option>
+                  <option>2160p (4K UHD)</option>
+                  <option>720p (HD)</option>
+                </select>
+              </label>
+
+              <!-- Frame Rate Dropdown -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Frame Rate</span>
+                <select class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-accent focus:ring-0 focus:outline-none">
+                  <option>60 fps</option>
+                  <option>120 fps</option>
+                  <option>30 fps</option>
+                  <option>24 fps</option>
+                </select>
+              </label>
+
+              <!-- Background Dropdown with Swatch -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Background</span>
+                <button type="button" class="w-full rounded bg-surface-card border border-border-hairline px-gutter-md py-2 flex items-center justify-between text-on-surface hover:border-border-strong">
+                  <span class="flex items-center gap-gutter-sm">
+                    <span class="w-4 h-4 rounded-xs bg-canvas border border-border-strong" aria-hidden="true"></span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Black</span>
+                  </span>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+
+              <!-- Color Depth Segmented Control -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Color Depth</span>
+                <div class="grid grid-cols-2 p-1 rounded bg-surface-card border border-border-hairline" role="radiogroup" aria-label="Color depth">
+                  <button type="button" role="radio" aria-checked="true" class="py-1.5 rounded-xs bg-surface-hover text-on-surface font-mono text-mono-sm">
+                    <span data-design-text-token="mono-sm">8-bit</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="py-1.5 rounded-xs text-on-surface-muted hover:text-on-surface font-mono text-mono-sm">
+                    <span data-design-text-token="mono-sm">16-bit Linear</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Action Row -->
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-surface-card text-on-surface border border-border-hairline hover:bg-surface-elevated transition-colors duration-shell-spring">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Import AM XML</span>
+              </button>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="accent-pill inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-accent text-on-accent hover:opacity-90 hover:scale-[1.01] active:scale-[0.98] transition-transform duration-shell-spring ease-shell-spring">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Project</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (localStorage.getItem('framern-theme') === 'light') root.setAttribute('data-theme', 'light');
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          var isLight = root.getAttribute('data-theme') === 'light';
+          if (isLight) {
+            root.removeAttribute('data-theme');
+            localStorage.setItem('framern-theme', 'dark');
+            btn.setAttribute('aria-pressed', 'false');
+          } else {
+            root.setAttribute('data-theme', 'light');
+            localStorage.setItem('framern-theme', 'light');
+            btn.setAttribute('aria-pressed', 'true');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

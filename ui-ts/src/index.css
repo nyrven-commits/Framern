@@ -1,0 +1,357 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: var(--accent);
+  --color-on-accent: var(--accent-ink);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-border: var(--accent-border);
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-on-surface-subtle: var(--on-surface-subtle);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --accent: #ffffff;
+  --accent-ink: #050505;
+  --on-accent: var(--accent-ink);
+  --accent-muted: rgba(255, 255, 255, 0.12);
+  --accent-border: rgba(255, 255, 255, 0.28);
+
+  --canvas: #050505;
+  --sidebar: #08080a;
+  --surface-card: #0f0f11;
+  --surface-elevated: #16161a;
+  --surface-hover: #1e1e24;
+  --on-surface: #f4f4f6;
+  --on-surface-muted: #a1a1aa;
+  --on-surface-subtle: #8e8e98;
+  --border-hairline: #1e1e22;
+  --border-strong: #2e2e36;
+  --checker-a: #0d0d10;
+  --checker-b: #070709;
+  --checker-sm-a: #27272a;
+  --checker-sm-b: #18181b;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] {
+  --canvas: #020203;
+  --sidebar: #050507;
+  --surface-card: #0b0b0e;
+  --surface-elevated: #121216;
+  --surface-hover: #1a1a20;
+  --border-hairline: #17171b;
+  --border-strong: #27272f;
+  --checker-a: #09090c;
+  --checker-b: #040406;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --canvas: #f4f4f6;
+  --sidebar: #ffffff;
+  --surface-card: #ffffff;
+  --surface-elevated: #efeff2;
+  --surface-hover: #e4e4e9;
+  --on-surface: #09090b;
+  --on-surface-muted: #52525b;
+  --on-surface-subtle: #71717a;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --checker-a: #e8e8ec;
+  --checker-b: #f4f4f6;
+  --checker-sm-a: #dcdce2;
+  --checker-sm-b: #f4f4f6;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--canvas);
+  color: var(--on-surface);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.nyrven-logo-mark {
+  filter: none;
+}
+
+html[data-theme="light"] .nyrven-logo-mark {
+  filter: brightness(0);
+}
+
+/* GPU-composited 1200ms Dark / Light theme crossfade (0% per-element repaint lag) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: framern-theme-fade-out;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation-name: framern-theme-fade-in;
+  z-index: 2;
+}
+
+@keyframes framern-theme-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes framern-theme-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fallback for browsers without View Transitions API */
+html.theme-fallback-transition {
+  transition: background-color 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Performance Mode Enforcement (Editing Page default) */
+html[data-perf="editing"] *,
+html[data-perf="editing"] *::before,
+html[data-perf="editing"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html[data-perf="editing"] .perf-decorative {
+  display: none !important;
+}
+
+html[data-perf="editing"] .animate-pulse,
+html[data-perf="editing"] .animate-bounce,
+html[data-perf="editing"] .animate-ping {
+  animation: none !important;
+}
+
+html[data-perf="editing"] .perf-surface {
+  background-color: var(--surface-card) !important;
+}
+
+html[data-perf="editing"] .transition-colors,
+html[data-perf="editing"] .transition-opacity,
+html[data-perf="editing"] .transition-transform,
+html[data-perf="editing"] .transition-all {
+  transition-duration: 120ms !important;
+}
+
+/* Frosted floating surfaces inside Editor: solid matte in Perf mode, subtle glass depth in Full mode */
+.editor-glass {
+  background-color: var(--surface-card);
+  border-color: var(--border-strong);
+}
+
+html[data-perf="showcase"] .editor-glass {
+  background-color: color-mix(in srgb, var(--surface-card) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+
+html[data-perf="showcase"] .editor-frame-shadow {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--on-surface) 6%, transparent);
+}
+
+.editor-stage-orb {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 70%);
+  filter: blur(42px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.checkerboard-viewport {
+  background-image:
+    linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: var(--checker-b);
+}
+
+.checkerboard-sm {
+  background-image:
+    linear-gradient(45deg, var(--checker-sm-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-sm-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-sm-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-sm-a) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+  background-color: var(--checker-sm-b);
+}
+
+/* Slim dark custom studio scrollbars */
+.framern-scroll::-webkit-scrollbar,
+main::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.framern-scroll::-webkit-scrollbar-track,
+main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.framern-scroll::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.framern-scroll::-webkit-scrollbar-thumb:hover,
+main::-webkit-scrollbar-thumb:hover {
+  background: var(--on-surface-subtle);
+}
+
+/* Range inputs styled cleanly with strong contrast even inside active/selected rows */
+input[type="range"].framern-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].framern-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--on-surface) 22%, var(--canvas));
+  border: 1px solid color-mix(in srgb, var(--on-surface) 18%, transparent);
+}
+
+input[type="range"].framern-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--canvas);
+  margin-top: -5px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].framern-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].framern-range::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--on-surface) 22%, var(--canvas));
+  border: 1px solid color-mix(in srgb, var(--on-surface) 18%, transparent);
+}
+
+input[type="range"].framern-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid var(--canvas);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].framern-range:focus-visible {
+  outline: none;
+}
+
+input[type="range"].framern-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+/* GPU-composited Card & Image Shimmer */
+@keyframes framern-shimmer-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.framern-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--surface-elevated) 88%, var(--canvas));
+}
+
+.framern-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    105deg,
+    transparent 15%,
+    color-mix(in srgb, var(--on-surface) 9%, transparent) 46%,
+    color-mix(in srgb, var(--on-surface) 15%, transparent) 50%,
+    color-mix(in srgb, var(--on-surface) 9%, transparent) 54%,
+    transparent 85%
+  );
+  animation: framern-shimmer-sweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html[data-perf="editing"] .framern-shimmer::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.motion-reduced * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

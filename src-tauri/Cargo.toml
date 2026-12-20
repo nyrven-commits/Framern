@@ -1,0 +1,17 @@
+[package]
+name = "framern"
+version = "0.1.0"
+edition = "2021"
+description = "Framern Studio — Tauri shell wrapping ui-ts (React/TS) and framern_engine.dll (C++20 / D3D11)"
+
+[dependencies]
+tauri = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "0.8"
+
+[profile.release]
+opt-level = 3
+
+[build-dependencies]
+tauri-build = "2"
