@@ -19,7 +19,6 @@ endif()
 # Output a DLL named framern_engine so Tauri can side-load it.
 add_library(framern_engine SHARED
     src/c_api.cpp
-    src/d3d_viewport.cpp
 )
 
 target_include_directories(framern_engine PUBLIC

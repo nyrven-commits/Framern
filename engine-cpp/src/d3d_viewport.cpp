@@ -30,7 +30,9 @@
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <dxgi.h>
+#include <dxgi1_2.h>
 #include <wrl.h>
+#include <wrl/client.h>
 
 #include <cmath>
 #include <cstring>
@@ -285,6 +287,7 @@ extern "C" FramernEngineResult framern_engine_set_viewport(
     if (!engine) return FRAMERN_ERR_NOT_INITIALIZED;
     auto* eng = static_cast<FramernEngine*>(engine);
     std::lock_guard<std::mutex> lock(eng->render_mutex);
+    HRESULT hr;
 
     /* Simpan width/height/visible apa adanya — JANGAN di-clamp ke 1.
      * Guard w <= 0 || h <= 0 atau !visible dilakukan pada render. */
@@ -343,25 +346,25 @@ extern "C" FramernEngineResult framern_engine_set_viewport(
         ComPtr<IDXGIDevice> dxgi_device;
         ComPtr<IDXGIAdapter> adapter;
         ComPtr<IDXGIFactory2> factory;
-        hr = eng->device->QueryInterface(__uuidof(IDXGIDevice),
-                                         reinterpret_cast<void**>(&dxgi_device));
+        hr = eng->device->QueryInterface(IID_PPV_ARGS(&dxgi_device));
         if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
         hr = dxgi_device->GetAdapter(&adapter);
         if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
-        hr = adapter->GetParent(__uuidof(IDXGIFactory2),
-                                reinterpret_cast<void**>(&factory));
+        hr = adapter->GetParent(IID_PPV_ARGS(&factory));
         if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
 
+        ComPtr<IDXGISwapChain1> swapchain1;
         hr = factory->CreateSwapChainForHwnd(
             eng->device.Get(), eng->child_hwnd, &sd, nullptr, nullptr,
-            &eng->swapchain);
+            &swapchain1);
+        if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
+        hr = swapchain1.As(&eng->swapchain);
         if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
 
         factory->MakeWindowAssociation(eng->child_hwnd, DXGI_MWA_NO_ALT_ENTER);
 
         ComPtr<ID3D11Texture2D> back_buffer;
-        hr = eng->swapchain->GetBuffer(0, __uuidof(ID3D11Texture2D),
-                                       reinterpret_cast<void**>(&back_buffer));
+        hr = eng->swapchain->GetBuffer(0, IID_PPV_ARGS(&back_buffer));
         if (FAILED(hr)) return FRAMERN_ERR_INIT_FAILED;
         hr = eng->device->CreateRenderTargetView(
             back_buffer.Get(), nullptr, &eng->rtv);
@@ -434,8 +437,7 @@ extern "C" FramernEngineResult framern_engine_render(void* engine) {
                 eng->viewport_w = cw;
                 eng->viewport_h = ch;
                 ComPtr<ID3D11Texture2D> back_buffer;
-                hr = eng->swapchain->GetBuffer(0, __uuidof(ID3D11Texture2D),
-                                               reinterpret_cast<void**>(&back_buffer));
+                hr = eng->swapchain->GetBuffer(0, IID_PPV_ARGS(&back_buffer));
                 if (FAILED(hr)) return FRAMERN_ERR_RENDER_FAILED;
                 eng->rtv.Reset();
                 hr = eng->device->CreateRenderTargetView(
