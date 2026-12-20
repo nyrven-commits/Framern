@@ -337,7 +337,7 @@ extern "C" FramernEngineResult framern_engine_set_viewport(
         sd.Stereo = FALSE;
         sd.SampleDesc.Count = 1;
         sd.SampleDesc.Quality = 0;
-        sd.Usage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+        sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
         sd.BufferCount = 2;
         sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
         sd.Flags = 0;
