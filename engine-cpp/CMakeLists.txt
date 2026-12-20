@@ -7,10 +7,9 @@ if (MSVC)
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
     set(CMAKE_CXX_EXTENSIONS OFF)
-    /* Static VC++ runtime agar DLL bebas ketergantungan VC++ Redistributable. */
+# Static VC++ runtime agar DLL bebas ketergantungan VC++ Redistributable.
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
     add_compile_options(/W4 /WX- /permissive- /O2 /Ob2)
-    add_link_options(/NODEFAULTLIB:libcmt)
 else()
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)

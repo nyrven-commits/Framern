@@ -43,7 +43,7 @@ jobs:
 
       # --- Build framern_engine.dll (C++20 / D3D11, tanpa dependensi eksternal) ---
       - name: Configure CMake (engine-cpp)
-        run: cmake -S engine-cpp -B engine-cpp/build -A x64 -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S engine-cpp -B engine-cpp/build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build framern_engine.dll
         run: cmake --build engine-cpp/build --config Release --verbose
@@ -104,7 +104,7 @@ jobs:
         with:
           name: framern-windows
           path: |
-            src-tauri/target/release/bundle/*.exe
-            src-tauri/target/release/bundle/*.msi
-            engine-cpp/build/Release/framern_engine.dll
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+            engine-cpp/build/framern_engine.dll
           retention-days: 7
